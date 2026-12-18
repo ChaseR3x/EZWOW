@@ -352,27 +352,27 @@ canvas{display:block;width:100%;aspect-ratio:16/10}#prog{position:absolute;left:
       "summaryPills": [
        "Stay 8+ yds apart",
        "Keep one player in melee range",
-       "Kill the 3 Tears apart, then clear high stacks in a puddle"
+       "Kill the 3 Tears one at a time on separate markers, then clear stacks at about 18"
       ],
       "steps": [
        {
         "label": "Power Overwhelming",
-        "caption": "Three random players get Power Overwhelming: each stack gives +3% haste and free spells, but adds a damage-over-time that grows with stacks and pulses to everyone within 8 yards. Stay 8+ yards apart and use the buff to deal as much damage as you can. Keep at least one player (usually the tank) in melee range, or Violent Swell hits everyone about every 0.25 seconds."
+        "caption": "Three random players get Power Overwhelming: each stack gives +3% haste and free spells, but adds a damage-over-time that grows with stacks and pulses to everyone within 8 yards. Everyone stays 8+ yards apart, so no one stands within 8 yards of a carrier. The tank and one or two melee stand at the boss, on either side of the tank and also 8+ yards from each other, so someone is always in melee range and Violent Swell never fires. Ranged and healers spread out behind. Use the buff to deal as much damage as you can."
        },
        {
-        "label": "Kill the 3 Corrupted Tears apart",
-        "caption": "Three Corrupted Tears spawn between each set of Power Overwhelming. The tank grabs them right away. Cleave them down at the boss, but don’t kill them on top of each other: each leaves a green puddle when it dies."
+        "label": "A melee moves the 3 Tears, kill them one at a time",
+        "caption": "Three Corrupted Tears spawn west of the boss about 30 seconds in, then every 40 seconds. The tank stays on the boss the whole time, because someone must always be in melee range. A melee player or off-tank picks the Tears up, taunts any that run at healers, and moves them to the markers. Each Tear gets its own marker, 8 to 10 yards from the next, and the raid kills them one at a time on the skull marker: melee switch to the skull Tear and ranged kill it on its marker. Each dead Tear leaves a green puddle, so spacing them keeps the puddles apart. Killing all three at once stacks the puddles and wastes them."
        },
        {
         "label": "Clear stacks in a puddle",
-        "caption": "A player with high stacks steps into a puddle to drop to 0 stacks, which uses up that puddle. Clear when healers struggle to keep someone alive. Merciless Flood hits the whole raid with Frost damage, so top everyone off first. The enrage is now at 5 minutes."
+        "caption": "A carrier steps into a puddle at about 18 stacks, or sooner if a healer calls their name, which resets them to 0 and keeps Power Overwhelming off them for 30 seconds. One carrier per puddle, because if two puddles touch, one step uses up both. Healers who carry it go first, and there are enough Tears for everyone. Merciless Flood hits the whole raid with Frost damage, so top everyone off first. The enrage is now at 5 minutes."
        }
       ],
       "roles": {
-       "tank": "Stay in melee range so Violent Swell never fires. Pick up the Corrupted Tears right away. Hydraulic Press is an instant hit, so you can’t save a defensive for it: use a health potion if you are in danger afterward.",
-       "melee": "Stay 8+ yds from other players. With Power Overwhelming, deal as much damage as you can and step into a puddle when your stacks get high.",
-       "ranged": "Stay 8+ yds from other players. With Power Overwhelming, use the haste and free spells, and step into a puddle when your stacks get high. Help cleave the Tears at the boss.",
-       "healer": "Top the raid off before Merciless Flood and spot-heal the tank after Hydraulic Press. Watch the buffed players: they take more damage as stacks grow."
+       "tank": "Never leave the boss: you are the one in melee range that stops Violent Swell. Leave the Corrupted Tears to a melee player or off-tank. Hydraulic Press is an instant hit, so you can’t save a defensive for it: use a health potion if you are in danger afterward.",
+       "melee": "Stand at the boss on the opposite side of the tank from the other melee, at least 8 yds from every other player. One melee player (or the off-tank) picks up each batch of Tears, taunts any that run at healers, and sets each on its own marker, then returns to the boss. Everyone else switches to the skull Tear, then back to the boss. Step into your own puddle at about 18 stacks.",
+       "ranged": "Stay 8+ yds from other players. Kill the Tear on the skull marker from where you stand. With Power Overwhelming, use the haste and free spells and step into your own puddle at about 18 stacks.",
+       "healer": "Top the raid off before Merciless Flood and spot-heal the tank after Hydraulic Press. Call the name of any carrier whose stacks get too high. Healers carrying Power Overwhelming clear first."
       },
       "attacks": [
        {
@@ -387,8 +387,8 @@ canvas{display:block;width:100%;aspect-ratio:16/10}#prog{position:absolute;left:
         "name": "Summon Tears",
         "type": "Adds",
         "cd": "",
-        "desc": "Three elite Corrupted Tears that auto-attack. Each leaves a green puddle on death that resets a player’s stacks to 0.",
-        "why": "The tank grabs them so healers don’t take their hits. Each leaves a puddle that clears stacks, so you want them to die where you can use them, not on top of each other."
+        "desc": "Three elite Corrupted Tears spawn west of the boss about 30s in, then every 40s. Each leaves a green puddle on death that resets a player’s stacks to 0 and blocks new stacks for 30s.",
+        "why": "A melee player or off-tank moves them, so the tank can stay on the boss and keep Violent Swell off. Each puddle is one carrier’s reset, and puddles that touch are used up together, so you kill the Tears one at a time on separate markers."
        },
        {
         "name": "Hydraulic Press",
@@ -425,10 +425,27 @@ canvas{display:block;width:100%;aspect-ratio:16/10}#prog{position:absolute;left:
        {
         "label": "Method",
         "url": "https://www.method.gg/wow-forever/raids/the-barrow-deeps/well-of-sorrow"
+       },
+       {
+        "label": "Warcraft Tavern",
+        "url": "https://www.warcrafttavern.com/forever/guides/well-of-sorrow/"
+       },
+       {
+        "label": "Timesaver",
+        "url": "https://timesaver.gg/guides/wow-forever/barrow-deeps/well-of-sorrow"
+       },
+       {
+        "label": "Talents Forever",
+        "url": "https://talentsforever.com/raids/barrow-deeps/well-of-sorrow"
+       },
+       {
+        "label": "wow4ever",
+        "url": "https://wow4ever.quest/en/raids/well-of-sorrow"
        }
       ],
-      "tankWhy": "Method suggests dropping a tank for a 7th DPS, because the fight is a damage check. At least one player must stay in melee range or Violent Swell fires, and that is usually the tank. A second tank only matters for picking up Corrupted Tears and Hydraulic Press.",
-      "goal": "A damage check. Three players at a time get a buff that makes them deal extra damage but hurts their neighbors and themselves as it stacks, so you spread, keep one player in melee, and clear high stacks in puddles from dead Tears."
+      "tankWhy": "Method suggests dropping a tank for a 7th DPS, because the fight is a damage check (their setup is 1 tank, 2 healers, 7 DPS). At least one player must stay in melee range or Violent Swell fires, so the tank stays on the boss all fight. A melee player or off-tank gathers and moves each batch of Corrupted Tears instead.",
+      "goal": "A damage check. Three players at a time get a buff that makes them deal extra damage but hurts their neighbors and themselves as it stacks. You spread out, keep one player in melee, kill each batch of Tears one at a time on separate markers, and clear high stacks in their puddles.",
+      "caution": "The Tear markers, one-at-a-time kill order, 18-stack rule and spawn timing come from the Talents Forever guide, which names no author. Who moves the Tears (a melee or off-tank, not the boss tank) is from a raid leader’s correction; the guides say only that “the tank” gathers them. Method, Warcraft Tavern and Timesaver agree on spreading the Tears so puddles don’t overlap. No guide gives coordinates."
      },
      {
       "id": "amethrax",
@@ -2356,6 +2373,9 @@ canvas{display:block;width:100%;aspect-ratio:16/10}#prog{position:absolute;left:
 
 
 
+
+
+
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const ROLES=[['tank','Tank','--tank','#0ea5e9'],['melee','Melee','--melee'],['ranged','Ranged','--ranged'],['healer','Healer','--healer']];
 const CYC=8, MOVE=6;
@@ -2404,11 +2424,13 @@ function credits(){
    ['method.gg','Method','https://www.method.gg/','Jurdi (byline on the Time-Lost Battalion page). Other pages may credit other writers.','Main strategy, tank and role text, and ability numbers for 16 fights.'],
    ['mobalytics.gg','Mobalytics','https://mobalytics.gg/wow-forever','Progress Raid Team (Time-Lost Battalion page) and Stoyven (Kathris the Haunted page).','Cross-checks for Time-Lost Battalion, Kathris, Elder Minderel and the Wild King.'],
    ['conquestcapped.com','Conquest Capped','https://conquestcapped.com/guides/wow-forever/','Dmitro (byline on the Time-Lost Battalion page).','Ability numbers and positions for Tangleclaw, Khalith, Amethrax, Time-Lost Battalion and Tracker.'],
-   ['warcrafttavern.com','Warcraft Tavern','https://www.warcrafttavern.com/forever/','Luxrah (byline on the Time-Lost Battalion page).','Cross-checks for Khalith, Amethrax and Time-Lost Battalion.'],
+   ['warcrafttavern.com','Warcraft Tavern','https://www.warcrafttavern.com/forever/','Luxrah (Time-Lost Battalion page) and Passion (Well of Sorrow page).','Cross-checks for Khalith, Amethrax, Time-Lost Battalion and Well of Sorrow.'],
    ['icy-veins.com','Icy Veins','https://www.icy-veins.com/wow-forever/','Anshlun, guide author (Ravus and Darlissa page).','Ability lists for the four Barrow Deeps prison and secret fights.'],
    ['umbralmarket.com','Umbral Market','https://umbralmarket.com/forever/','No individual author listed. Site analysis of raid logs.','Positions and numbers for Ravus, Del\u2019lynar, Sonya and Umbrinoth.'],
    ['kami-labs.fr','Kami Labs','https://kami-labs.fr/en/wow-forever/','Article by Kami, summarizing a kill video by Kesslive.','Prison boss positions. Original video: https://www.youtube.com/watch?v=e_F6LZ54XaI'],
-   ['timesaver.gg','Timesaver','https://timesaver.gg/','Sam Okonkwo (Bandalar page).','Bandalar and Umbrinoth cross-checks.'],
+   ['timesaver.gg','Timesaver','https://timesaver.gg/','Sam Okonkwo (Bandalar and Well of Sorrow pages).','Bandalar, Umbrinoth and Well of Sorrow cross-checks.'],
+   ['talentsforever.com','Talents Forever','https://talentsforever.com/','No individual author listed.','Well of Sorrow Tear markers, kill order, puddle rules and spawn timing.'],
+   ['wow4ever.quest','wow4ever','https://wow4ever.quest/en/','Written by wow4ever; no individual author named (cites Method, Chris Baldwin\u2019s video and the Wipe at 1% video).','Well of Sorrow cross-check.'],
    ['destructoid.com','Destructoid','https://www.destructoid.com/','Rhenn Taguiam (Anara Chillwind page).','Anara Chillwind cross-check.'],
    ['youtube.com','YouTube kill and guide videos','https://www.youtube.com/','Mostly Skook (Barrow Deeps and Hyjal guides). The creator of the \u201c30-Second Hyjal Guides\u201d video is not listed here.','Boss positions where text guides give none. Timestamped links are on each boss page.']];
   const known=M.map(m=>m[0]);const extra={};
@@ -3755,18 +3777,38 @@ function drawKhalith(ctx,t){
   sBanner(ctx,'When one spider dies the other enrages, so they must die at about the same time','#fca5a5');
 }
 function drawWell(ctx,t){
-  const S=state.step,cx=320,cy=205;drawCircularArena(ctx,cx,cy,152);
-  drawBossCircle(ctx,cx,cy-40,28,'#155e75','#a5f3fc','BOSS');sUnit(ctx,cx,cy-8,'T','Tank');
-  const P=[[190,200,'R'],[450,200,'R'],[220,290,'M'],[420,290,'H'],[320,310,'R']];
-  P.forEach(([x,y,r],i)=>{if(!(S===2&&i===1))sUnit(ctx,x,y,r,r);if(S===0&&i<3)sRing(ctx,x,y,24,'rgba(251,146,60,.6)',true,`rgba(251,146,60,${.08+.08*pulse(400)})`)});
-  if(S===0){sTxt(ctx,'Power Overwhelming carriers: 8 yds apart','#fdba74',320,356);sTxt(ctx,'one player stays in melee range','#a5f3fc',cx,cy-92);
-    sBanner(ctx,'Stay 8+ yds apart. Keep at least one player in melee range or Violent Swell fires','#fdba74');return}
-  if(S===1){[[250,150],[390,150],[320,120]].forEach(([x,y],i)=>{const k=sm(Math.min(1,t*2));ctx.fillStyle='#22d3ee';ctx.beginPath();ctx.arc(lp(cx,x,k),lp(cy-40,y,k),7,0,7);ctx.fill()});
-    sTxt(ctx,'3 Tears: tank grabs them, cleave at the boss','#a5f3fc',320,352);sBanner(ctx,'Don\u2019t kill the Tears on top of each other: the puddles would stack','#a5f3fc');return}
+  const S=state.step,cx=320,cy=205,small='11px Atkinson Hyperlegible, sans-serif',bx=320,by=165;drawCircularArena(ctx,cx,cy,152);
+  drawBossCircle(ctx,bx,by,28,'#155e75','#a5f3fc','BOSS');
+  // spread 8+ yds (48px) apart: tank and 2 melee at the boss, 5 ranged and 2 healers behind
+  const P=[[268,168,'M'],[372,168,'M'],[205,205,'R'],[435,205,'R'],[230,272,'R'],[410,272,'R'],[320,300,'R'],[275,332,'H'],[365,332,'H']];
+  const car=[0,3,4]; // three Power Overwhelming carriers
+  const mk=[[258,222],[320,240],[382,222]]; // one marker per Tear, 8-10 yds apart
+  if(S===0){sUnit(ctx,bx,203,'T','Tank');P.forEach(([x,y,r],i)=>{sUnit(ctx,x,y,r,r);if(car.includes(i))sRing(ctx,x,y,48,'rgba(251,146,60,.6)',true,`rgba(251,146,60,${.06+.06*pulse(400)})`)});
+    sTxt(ctx,'Power Overwhelming carriers: nobody within 8 yds','#fdba74',cx,356,small);sTxt(ctx,'Tank and melee stay at the boss','#a5f3fc',bx,by-40,small);
+    sBanner(ctx,'Stay 8+ yds apart. Tank and melee stay on the boss so Violent Swell never fires','#fdba74');return}
+  if(S===1){
+    // Tears spawn west of the Well. The tank stays on the boss; a melee/off-tank picks them up and sets each on its marker
+    mk.forEach(([x,y],i)=>{ctx.save();ctx.strokeStyle='#67e8f9';ctx.lineWidth=1.5;ctx.strokeRect(x-11,y-11,22,22);ctx.restore();sTxt(ctx,String(i+1),'#67e8f9',x,y+4,'bold 11px Atkinson Hyperlegible, sans-serif')});
+    const g=sm(Math.min(1,t/.22)),run=sm(Math.max(0,Math.min(1,(t-.22)/.3))),back=sm(Math.max(0,Math.min(1,(t-.55)/.15))),kill=[.62,.78,.94];
+    let mx0,my0;if(t<.22){mx0=lp(268,200,g);my0=lp(168,170,g)}else if(t<.55){mx0=lp(200,282,run);my0=lp(170,208,run)}else{mx0=lp(282,268,back);my0=lp(208,168,back)}
+    mk.forEach(([x,y],i)=>{const sx=170+i*6,sy=150+i*24;const dead=t>kill[i];
+      if(dead){sRing(ctx,x,y,14,'#4ade80',false,'rgba(74,222,128,.3)')}
+      else{const px=t<.22?sx:lp(sx,x,run),py=t<.22?sy:lp(sy,y,run);ctx.fillStyle='#22d3ee';ctx.beginPath();ctx.arc(px,py,7,0,7);ctx.fill();
+        const cur=(t<=kill[0]&&i===0)||(t>kill[0]&&t<=kill[1]&&i===1)||(t>kill[1]&&i===2);
+        if(cur&&t>.55){sTxt(ctx,'SKULL','#fde68a',px,py-14,'bold 10px Atkinson Hyperlegible, sans-serif');sRing(ctx,px,py,12,'#fde68a')}}});
+    sUnit(ctx,bx,203,'T','Tank');sTxt(ctx,'Tank stays on the boss','#a5f3fc',bx+95,by-40,small);
+    sUnit(ctx,mx0,my0,'M','M1');
+    if(t<.55)sTxt(ctx,t<.22?'Melee goes to pick up the Tears':'Melee moves the Tears to their markers','#a5f3fc',180,125,small);
+    P.forEach(([x,y,r],i)=>{if(i!==0)sUnit(ctx,x,y,r,r)});
+    sTxt(ctx,'One Tear at a time, each on its own marker so the puddles stay apart','#a5f3fc',cx,356,small);
+    sBanner(ctx,'A melee or off-tank moves the Tears. The tank never leaves the boss','#a5f3fc');return}
   const k=sm(t),used=k>.96;
-  [[190,250],[300,330],[450,250]].forEach(([x,y],i)=>{const u=used&&i===2;sRing(ctx,x,y,16,u?'#64748b':'#4ade80',u,u?'rgba(100,116,139,.12)':'rgba(74,222,128,.3)')});
-  sUnit(ctx,lp(450,450,k),lp(200,250,k),'R','High');sTxt(ctx,'high stacks step into a puddle','#86efac',320,352);
-  sBanner(ctx,'A puddle resets Power Overwhelming stacks to 0 and is used up','#86efac');
+  P.forEach(([x,y,r],i)=>{if(!car.includes(i))sUnit(ctx,x,y,r,r)});sUnit(ctx,bx,203,'T','Tank');
+  mk.forEach(([x,y],i)=>{const u=used;sRing(ctx,x,y,14,u?'#64748b':'#4ade80',u,u?'rgba(100,116,139,.12)':'rgba(74,222,128,.3)')});
+  // each carrier steps into its own puddle at about 18 stacks
+  car.forEach((ci,i)=>{const [sx,sy,r]=P[ci],[mx,my]=mk[i];const px=lp(sx,mx,k),py=lp(sy,my,k);sUnit(ctx,px,py,'R','Carrier');sTxt(ctx,k<.9?'~18 stacks':'0 stacks',k<.9?'#fdba74':'#86efac',px,py-16,'10px Atkinson Hyperlegible, sans-serif')});
+  sTxt(ctx,'One carrier per puddle. Puddles that touch get used up together','#86efac',cx,356,small);
+  sBanner(ctx,'At about 18 stacks, step into a puddle to reset to 0 and use it up','#86efac');
 }
 function drawTLB(ctx,t){
   const S=state.step,cx=320,cy=205;drawCircularArena(ctx,cx,cy,152);
