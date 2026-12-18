@@ -1159,37 +1159,37 @@ canvas{display:block;width:100%;aspect-ratio:16/10}#prog{position:absolute;left:
       "nerfBadge": "Dec 16: -40% HP",
       "animated": true,
       "summaryPills": [
-       "Three bosses take turns: Vaelorian, Basaltus, Astraea",
+       "Walk Vaelorian along the room edge",
        "Spread about 10 yds for Chaotic Attack",
-       "Dodge Boulder Toss: it is likely lethal"
+       "Never stand in front of Basaltus"
       ],
       "steps": [
        {
         "label": "Vaelorian",
-        "caption": "One tank holds Vaelorian and the other picks up adds and brings them to the boss. Chaos Brand sets the tank on fire and leaves Fel Fire patches, so the tank keeps moving (or the second tank taunts so the fire lands on the tank alone). In Metamorphosis he casts Chaotic Attack (1,406 damage in 10 yards) on random players for 10 seconds, so spread about 10 yards. Taunt right after it ends, because it wipes threat. Dispel everyone hit by Fel Kindling."
+        "caption": "T1 tanks Vaelorian at the outer edge of the room, away from the raid. When Chaos Brand sets the tank on fire, T1 walks along the edge so Fel Fire stays behind and the raid never stands in it. T2 picks up each wave of three adds and brings them to the boss. In Metamorphosis he casts Chaotic Attack (1,406 in 10 yds) on random players, so everyone spreads about 10 yds. Taunt right after it ends, because it wipes threat. Dispel Fel Kindling and step away from others until it is gone."
        },
        {
         "label": "Basaltus",
-        "caption": "When Vaelorian reaches 50%, Basaltus wakes and the second tank picks him up. Keep hitting Vaelorian until 40%, then switch. Boulder Toss hits everyone in the line he faces and is likely lethal: move out of it. Curse of the Mountain roots one player for 10 seconds right before it, so decurse at once."
+        "caption": "At 50% Basaltus wakes and T2 grabs him at once, because he is very fast and can one-shot a healer. Everyone keeps hitting Vaelorian until about 40%, then switches. T2 turns Basaltus so Boulder Toss points away from the raid, and nobody stands in front of him. If he turns toward you and starts casting, step sideways. Curse of the Mountain roots one player for 10 seconds, so decurse it first on anyone stuck in a boulder’s path. Avalanche Wave hits the whole raid and cannot be avoided. After Vaelorian leaves, T1 takes over the adds."
        },
        {
         "label": "Astraea, then repeat",
-        "caption": "When Basaltus reaches 50%, Astraea wakes. Her Prismatic Aegis is a big shield that also pulses Arcane damage (2,284–2,402) on everyone while it is up: put maximum damage on her to break it. Move the Arcane Bloom target out of the raid before dispelling. After Astraea reaches 50%, Vaelorian returns and the cycle repeats, with each boss handing off at 10% and ending at 0%."
+        "caption": "At 50% Astraea wakes for T1. Her Prismatic Aegis is a big shield that pulses Arcane damage (2,284–2,402) on everyone while it holds, and slow orbs fly at players, so put all damage on the shield and dodge the orbs. Move the Arcane Bloom target out of the raid before dispelling it, because it explodes and launches. Phasic Rend on the tank explodes on the whole raid when it ends: Mobalytics says swap before two stacks, Method says it rarely needs a swap. When Astraea reaches 50%, Vaelorian returns and the cycle repeats. Guides disagree on the later hand-offs, so follow your raid leader."
        }
       ],
       "roles": {
-       "tank": "One tank on the boss, the other on adds and the next boss. Move with Chaos Brand, or taunt so the fire lands on one tank. Taunt right after Metamorphosis ends. Put your strongest tank on Basaltus, who hits hardest. Phasic Rend on Astraea usually only reaches two stacks.",
-       "melee": "Spread about 10 yds for Chaotic Attack and stay out of Chaos Brand fire. Move out of Boulder Toss. Max damage on Astraea during Prismatic Aegis. Feral Druids can help decurse Curse of the Mountain.",
-       "ranged": "Same as melee. Also move the Arcane Bloom target out of the raid so it can be dispelled. Mages and Balance Druids can help decurse Curse of the Mountain.",
-       "healer": "Dispel everyone hit by Fel Kindling and decurse Curse of the Mountain. Heal through Prismatic Aegis and dispel Arcane Bloom once its target is in a safe spot. Consider giving the add-picking tank a dedicated healer."
+       "tank": "T1 takes Vaelorian, then Astraea. T2 takes the adds, then Basaltus. Walk Vaelorian along the rim while Chaos Brand burns, or taunt so the fire lands on one tank. Taunt right after Metamorphosis ends. Put your strongest tank on Basaltus. Turn Basaltus away from the raid.",
+       "melee": "Spread about 10 yds for Chaotic Attack and stay out of Fel Fire. Swap to adds quickly so they don’t reach healers, and cleave them. Never stand in front of Basaltus. Max damage on Astraea’s shield. Feral Druids can help decurse.",
+       "ranged": "Spread about 10 yds. Dodge Boulder Toss and the Prismatic Aegis orbs. Move the Arcane Bloom target out of the raid before the dispel. Archers shoot from up to 50 yds, so kill adds fast. Mages and Balance Druids can help decurse.",
+       "healer": "Dispel Fel Kindling and decurse Curse of the Mountain. Basaltus is fast and can one-shot a healer who gets in front of him. Heal through Avalanche Wave and Prismatic Aegis, and dispel Arcane Bloom once its target is clear. Raid damage peaks in Metamorphosis and Astraea’s phase."
       },
       "attacks": [
        {
         "name": "Chaos Brand + Fel Fire",
         "type": "Keep moving",
         "cd": "",
-        "desc": "Sets the tank on fire for 8s and leaves Fel Fire patches. The tank keeps moving.",
-        "why": "The fire patches form under the tank, so the tank keeps moving, or the second tank taunts so the fire goes elsewhere.",
+        "desc": "Burns the target for 8s and drops Fel Fire patches under them (937 damage per second). The tank walks Vaelorian along the edge so the patches stay out of the raid.",
+        "why": "The patches form under the tank, so keeping to the edge leaves a trail the raid never needs to cross. The second tank can instead taunt so the fire lands on one tank.",
         "spell": 1290793
        },
        {
@@ -1212,8 +1212,8 @@ canvas{display:block;width:100%;aspect-ratio:16/10}#prog{position:absolute;left:
         "name": "Boulder Toss",
         "type": "Dodge",
         "cd": "",
-        "desc": "Massive damage to anyone in the line he faces. Likely lethal.",
-        "why": "It deals massive damage and is likely to kill anyone hit, so you move out of the line he faces.",
+        "desc": "A boulder rolls in the direction Basaltus faces (2-second cast) and hits anyone in the line very hard. Likely lethal.",
+        "why": "It is avoidable, so T2 aims him away from the raid and anyone he turns toward steps sideways at the cast.",
         "spell": 1291080
        },
        {
@@ -1223,6 +1223,13 @@ canvas{display:block;width:100%;aspect-ratio:16/10}#prog{position:absolute;left:
         "desc": "Roots one player for 10s with Shadow damage, usually right before Boulder Toss.",
         "why": "A rooted player can’t dodge Boulder Toss, which usually follows, so decurse it at once.",
         "spell": 1313153
+       },
+       {
+        "name": "Avalanche Wave",
+        "type": "Heal through",
+        "cd": "",
+        "desc": "A 4s cast: 625–1,250 Physical to everyone and launches them. Cannot be avoided.",
+        "why": "There is no safe spot, so healers top everyone off right after it lands."
        },
        {
         "name": "Prismatic Aegis",
@@ -1239,6 +1246,13 @@ canvas{display:block;width:100%;aspect-ratio:16/10}#prog{position:absolute;left:
         "desc": "Heavy Arcane damage until dispelled, then it explodes and launches the target. Move out of the raid first.",
         "why": "It explodes and launches the target when dispelled, so the target leaves the raid first.",
         "spell": 1313330
+       },
+       {
+        "name": "Phasic Rend",
+        "type": "Tank swap",
+        "cd": "",
+        "desc": "A stacking debuff on Astraea’s tank that explodes on the whole raid when it ends. Guides disagree on swapping.",
+        "why": "The explosion hits everyone, so a taunt swap before two stacks keeps it small. Method says it rarely needs one."
        }
       ],
       "hotfixes": "Dec 16: all three bosses’ health −40%, melee −20%. Prismatic Aegis absorb −40%. Chaotic Attack −25%. Boulder Toss −60%. Fel Kindling hits 5 targets (was 6).",
@@ -1252,10 +1266,22 @@ canvas{display:block;width:100%;aspect-ratio:16/10}#prog{position:absolute;left:
        {
         "label": "Method",
         "url": "https://www.method.gg/wow-forever/raids/hyjal-summit/time-lost-battalion"
+       },
+       {
+        "label": "Mobalytics",
+        "url": "https://mobalytics.gg/wow-forever/raids/time-lost-battalion-boss-guide"
+       },
+       {
+        "label": "Warcraft Tavern",
+        "url": "https://www.warcrafttavern.com/forever/guides/time-lost-battalion/"
+       },
+       {
+        "label": "Conquest Capped",
+        "url": "https://conquestcapped.com/guides/wow-forever/time-lost-battalion/"
        }
       ],
-      "tankWhy": "Two or three tanks. One holds the active boss, one picks up the adds and the next boss, and Vaelorian’s Metamorphosis wipes threat, so the second tank must be ready to taunt. Basaltus hits hardest, so your strongest tank takes him.",
-      "goal": "Three bosses take turns: each wakes when the one before reaches 50%. Each has one dangerous mechanic: Vaelorian’s fire and threat wipe, Basaltus’s Boulder Toss, Astraea’s shield."
+      "tankWhy": "Two tanks. The main tank holds the active boss. The off-tank picks up each wave of three adds and drags them to the boss so splash and cleave hit them too, then takes the next boss when it wakes. Vaelorian’s Metamorphosis wipes threat, so whoever holds him taunts the moment it ends.",
+      "goal": "Three bosses take turns. Each wakes when the one before reaches 50%, and the earlier one leaves at about 40%, so two are briefly active together. Each has one dangerous mechanic: Vaelorian’s fire and threat wipe, Basaltus’s Boulder Toss, Astraea’s shield."
      },
      {
       "id": "sylvestris-dusksong",
@@ -2312,6 +2338,7 @@ canvas{display:block;width:100%;aspect-ratio:16/10}#prog{position:absolute;left:
       "goal": "Four forms in turn, each with its own problem (poison, charge and chain lightning, fear, then Wild Form at 45% with exploding spirits)."
      }
     ];
+
 
 
 
@@ -3705,16 +3732,49 @@ function drawWell(ctx,t){
 }
 function drawTLB(ctx,t){
   const S=state.step,cx=320,cy=205;drawCircularArena(ctx,cx,cy,152);
-  const boss=[['VAEL.','#b91c1c','#fecaca'],['BASAL.','#78716c','#e7e5e4'],['ASTR.','#6d28d9','#ddd6fe']][S];
-  drawBossCircle(ctx,cx,cy-50,24,boss[1],boss[2],boss[0]);sUnit(ctx,cx,cy-84,'T',['T1','T2','Tank'][S]);
-  if(S===0){sUnit(ctx,cx-90,cy-10,'T','T2');drawBossCircle(ctx,cx-90,cy+14,10,'#9ca3af','#e5e7eb','');}
-  const P=[[190,230,'M'],[450,230,'M'],[250,290,'R'],[390,290,'R'],[320,325,'H'],[320,230,'H']];P.forEach(([x,y,r])=>{sUnit(ctx,(S===1&&x===320)?x+(y>300?-70:70):x,y,r,r)});
-  [[190,230],[450,230],[250,290],[390,290]].forEach(([x,y])=>sRing(ctx,x,y,30,'rgba(125,211,252,.25)',true));
-  if(S===0){sRing(ctx,cx,cy-30,t*60,'rgba(239,68,68,.4)');sBanner(ctx,'Spread about 10 yds for Chaotic Attack. Tank moves with Chaos Brand fire, T2 holds the adds','#fecaca');return}
-  if(S===1){ctx.fillStyle='rgba(239,68,68,.22)';ctx.beginPath();ctx.moveTo(cx,cy-50);ctx.lineTo(cx-30,cy+150);ctx.lineTo(cx+30,cy+150);ctx.closePath();ctx.fill();sTxt(ctx,'Boulder Toss line: move out','#fca5a5',cx+78,cy+60);
-    sBanner(ctx,'Basaltus at 50%: dodge Boulder Toss, decurse the root','#e7e5e4');return}
-  sUnit(ctx,cx+60,cy-50,'R','Bloom');sRing(ctx,cx+60,cy-50,14,'#a78bfa');sTxt(ctx,'out of the raid before the dispel','#c4b5fd',cx+120,cy-72,'11px Atkinson Hyperlegible, sans-serif');
-  sBanner(ctx,'Prismatic Aegis: max damage to break it, and move the Arcane Bloom target out first','#ddd6fe');
+  const rim=(deg,r)=>[cx+r*Math.cos(deg*Math.PI/180),cy+r*Math.sin(deg*Math.PI/180)];
+  const small='11px Atkinson Hyperlegible, sans-serif';
+  // boss positions on the rim, tank on the outside of the boss
+  const va=S===0?lp(-165,-105,t):-105;
+  const [vx,vy]=rim(va,100),[vtx,vty]=rim(va,128);
+  const [bx2,by2]=rim(-10,100),[btx,bty]=rim(-10,128);
+  const [ax,ay]=rim(-90,100),[atx,aty]=rim(-90,128);
+  // static spread raid (>=10 yds apart)
+  [[230,255,'R'],[410,255,'R'],[270,310,'R'],[370,310,'R'],[320,272,'H'],[320,335,'H']].forEach(([x,y,r])=>{sUnit(ctx,x,y,r,r);sRing(ctx,x,y,30,'rgba(125,211,252,.22)',true)});
+  const mp=(deg)=>[rim(deg-14,70),rim(deg+14,70)];
+  if(S===0){
+    for(let i=0;i<=6;i++){const f=i/6;if(f<=t+.02){const [fx,fy]=rim(lp(-165,-105,f),128);sRing(ctx,fx,fy,12,'#f97316',false,'rgba(249,115,22,.32)')}}
+    sTxt(ctx,'Fel Fire trail stays on the rim','#fdba74',105,cy-80,small);
+    drawBossCircle(ctx,vx,vy,22,'#b91c1c','#fecaca','VAEL.');sUnit(ctx,vtx,vty,'T','T1');sRing(ctx,vtx,vty,15,'#f97316');
+    mp(va).forEach(([x,y])=>sUnit(ctx,x,y,'M','M'));
+    // T2 drags the adds to the boss
+    const ax0=lp(190,vx-6,sm(Math.min(1,t*1.3))),ay0=lp(300,vy+44,sm(Math.min(1,t*1.3)));
+    sUnit(ctx,ax0,ay0,'T','T2');[[-16,10],[14,14],[0,-14]].forEach(([dx,dy])=>drawBossCircle(ctx,ax0+dx*1.2-14,ay0+dy*1.2+18,8,'#9ca3af','#e5e7eb',''));
+    sTxt(ctx,'Adds from the southwest','#cbd5e1',120,352,small);
+    drawArrow(ctx,vtx+22,vty-10,vtx+50,vty-24,'#fdba74',true);
+    sBanner(ctx,'T1 walks Vaelorian along the rim so Fel Fire stays out of the raid. T2 brings the adds','#fecaca');return}
+  if(S===1){
+    drawBossCircle(ctx,vx,vy,20,'#b91c1c','#fecaca','VAEL.');sUnit(ctx,vtx,vty,'T','T1');
+    mp(va).forEach(([x,y])=>sUnit(ctx,x,y,'M','M'));
+    sTxt(ctx,'Vaelorian to 40%','#fca5a5',vx-60,vy-34,small);
+    // Basaltus on the east rim facing away from the raid
+    ctx.fillStyle='rgba(239,68,68,.22)';ctx.fillRect(bx2+20,by2-14,cx+150-(bx2+20),28);
+    drawBossCircle(ctx,bx2,by2,24,'#78716c','#e7e5e4','BASAL.');sUnit(ctx,bx2-6,by2+36,'T','T2');
+    drawArrow(ctx,bx2+14,by2,cx+148,by2,'#fca5a5',true);
+    const bt=sm(Math.max(0,(t-.35)/.65));if(t>.35){ctx.fillStyle='#d6d3d1';ctx.beginPath();ctx.arc(lp(bx2+34,cx+148,bt),by2,7,0,7);ctx.fill()}
+    sTxt(ctx,'Boulder Toss: T2 faces him away','#fca5a5',bx2-6,by2-44,small);
+    sRing(ctx,410,255,17,'#fbbf24');sTxt(ctx,'Rooted 10s: decurse','#fde68a',470,278,small);
+    sBanner(ctx,'T2 takes Basaltus and aims him away from the raid. Never stand in front of him','#e7e5e4');return}
+  // S===2
+  drawBossCircle(ctx,bx2,by2,16,'#57534e','#a8a29e','BASAL.');sUnit(ctx,btx,bty,'T','T2');sTxt(ctx,'Basaltus leaves ~40%','#a8a29e',bx2+6,by2-34,small);
+  drawBossCircle(ctx,ax,ay,22,'#6d28d9','#ddd6fe','ASTR.');sUnit(ctx,atx,aty,'T','T1');
+  mp(-90).forEach(([x,y])=>sUnit(ctx,x,y,'M','M'));
+  const p=(nowSec()%2)/2;sRing(ctx,ax,ay,34,'rgba(167,139,250,.6)');sRing(ctx,ax,ay,34+p*120,'rgba(167,139,250,'+(.5-.5*p)+')');
+  sTxt(ctx,'Prismatic Aegis shield','#c4b5fd',ax+76,ay-6,small);
+  // Bloom target runs out of the raid to the west before dispel
+  const bl=sm(Math.min(1,t*1.6));const bxp=lp(230,170,bl),byp=lp(255,185,bl);
+  sUnit(ctx,bxp,byp,'R','Bloom');sRing(ctx,bxp,byp,14,'#a78bfa');sTxt(ctx,'Bloom: run out, then dispel','#c4b5fd',bxp-6,byp-26,small);
+  sBanner(ctx,'Burst down the shield. Arcane Bloom target leaves the raid before the dispel','#ddd6fe');
 }
 function drawSylvestris(ctx,t){
   const S=state.step,cx=320,cy=205;drawCircularArena(ctx,cx,cy,152);
@@ -3951,7 +4011,7 @@ const HUD={
  'dellynar-songwood':(ctx,t,S)=>{if(S===0){hudChips(ctx,[t<.5?'Group A soaks (then Vulnerable 30s)':'Group A: Vulnerable, can\u2019t soak',t<.5?'Group B ready':'Group B soaks'],[t<.5?0:1],24,16)}else hudChips(ctx,['Runic Tempest 5 yds','Images 8 yds','Time Stop 12s stun'],S===1?[0,1]:[2])},
  'sonya-darkhallow':(ctx,t,S)=>hudBar(ctx,'Sonya\u2019s health',S===2?.2:1-S*.35,[[.2,'Avatar at 20%']],'#a855f7',24,220),
  umbrinoth:(ctx,t,S)=>{hudChips(ctx,['Rain of Chaos ~30s','Infernal Slash','Berserk ~8:30','Last 20%: all adds'],S===0?[0,1]:S===1?[]:[3])},
- 'time-lost-battalion':(ctx,t,S)=>{[['Vaelorian',0],['Basaltus',1],['Astraea',2]].forEach(([n,i],k)=>{const act=S===i;hudBar(ctx,n+(act?' (active)':''),act?.5+.5*(1-t):(S>i?.4:1),[[.5,'next wakes']],act?'#f59e0b':'#475569',24+k*136,120)})},
+ 'time-lost-battalion':(ctx,t,S)=>{[['Vaelorian',0],['Basaltus',1],['Astraea',2]].forEach(([n,i],k)=>{const act=S===i,prev=S===i+1;hudBar(ctx,n+(act?' (active)':prev?' (leaving)':''),act?.5+.5*(1-t):prev?.5-.1*t:(S>i?.4:1),[[.5,'next wakes'],[.4,'']],act?'#f59e0b':'#475569',24+k*136,120)})},
  'sylvestris-dusksong':(ctx,t,S)=>hudBar(ctx,['Phase 1: Sylvestris','Phase 2: Stormwraith (Sylvestris immune)','Phase 3: both bosses'][S],[1-t*.2,.8-t*.2,.6-t*.6][S],[[.8,'80%'],[.6,'60%']],'#22c55e',24,300),
  'old-gloomlurker':(ctx,t,S)=>hudChips(ctx,['Horror at 30s','then about every 45s','Horror heals him near the boss'],S),
  'gharalis-abyssal':(ctx,t,S)=>{if(S===2)hudBar(ctx,'Kathris: get her to 40% in 30 seconds',1-t*.6,[[.4,'40%']],'#a78bfa',24,260);else hudChips(ctx,['Vicious Bite swap','Reeking Miasma: water','Rotting Spit pools'],S===0?[0,2]:[1])},
@@ -3985,7 +4045,7 @@ const CALL={
  'bandalar:0':['Thorns Aura: melee take a little damage hitting him'],
  'bandalar:1':['Force of Nature: seven Treants, add tanks pick them up'],
  'ancient-of-decay:0':['Putrid Strike: instant slam on the tank (about 3k)'],
- 'time-lost-battalion:0':['Fel Kindling: fire on several players, dispel them'],
+ 'time-lost-battalion:0':['Chaos Brand: tank burns and leaves Fel Fire, keep moving','Metamorphosis: Chaotic Attack on random players, spread','Fel Kindling: fire on several players, dispel them'],'time-lost-battalion:1':['Avalanche Wave: raid-wide hit, heal through it','Curse of the Mountain: root, decurse it','Adds: T1 takes them after Vaelorian hits 40%'],'time-lost-battalion:2':['Phasic Rend: explodes on the raid, swap before 2 stacks','Prismatic Aegis: orbs and Arcane pulses, dodge the orbs'],
  'sylvestris-dusksong:0':['Ricochet: bounces up to 20 times, stay spread','Rain of Arrows: move out if you are targeted'],
  'sylvestris-dusksong:1':['Elune\u2019s Grace: Sylvestris immune, Stormwraith active','Ruination: curse, decurse it right away'],
  'sylvestris-dusksong:2':['Lightning Aura: constant damage within 10 yds of Stormwraith'],
