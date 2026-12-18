@@ -58,7 +58,6 @@ canvas{display:block;width:100%;aspect-ratio:16/10}#prog{position:absolute;left:
   <input id="q" type="search" placeholder="Search bosses or wings" aria-label="Search bosses or wings">
   <div class="seg" id="wings"><button data-wing="all" aria-pressed="true">All</button><button data-wing="bd" aria-pressed="false">Barrow Deeps</button><button data-wing="hj" aria-pressed="false">Hyjal</button></div>
   <div id="list"></div>
-  <p style="color:var(--mute);font-size:14px;margin:auto 4px 0">Only Ancient of Decay has been checked against current guides. Other fights are unreviewed.</p>
 </nav>
 <main>
   <div class="bar"><button id="menu" aria-label="Open boss list">Bosses</button><button data-go="overview">All bosses</button><span class="sp"></span><button id="prev">Previous</button><button id="next">Next</button><button id="theme">Light mode</button></div>
@@ -169,7 +168,8 @@ canvas{display:block;width:100%;aspect-ratio:16/10}#prog{position:absolute;left:
       "animated": true,
       "summaryPills": [
        "Spread 5+ yds for Chain Lightning",
-       "Kill order: free bubbled player, Fire, Wind, Water, Earth",
+       "Totems: Fire, Wind, Water, Earth",
+       "Ranged free bubbles at once, melee cleave or swap",
        "At 30% all 4 totems appear at once"
       ],
       "steps": [
@@ -178,18 +178,18 @@ canvas{display:block;width:100%;aspect-ratio:16/10}#prog{position:absolute;left:
         "caption": "Chain Lightning hits a random player and bounces up to 5 times, so stay 5+ yards apart. The tank holds him in place. Method suggests 1 tank and an extra DPS, but 2 tanks also works."
        },
        {
-        "label": "Step 2: Kill in priority order",
-        "caption": "He summons 2 random totems at a time. Use single-target damage only. Everyone follows one order: 1) bubble on a melee or healer, 2) Fire, 3) Wind, 4) bubble on a ranged player, 5) Water, 6) Earth, then the boss."
+        "label": "Step 2: Kill order, and who frees the bubbles",
+        "caption": "He summons 2 random totems at a time. Use single-target damage only. Everyone works down the totems in the same order: Fire, Wind, Water, Earth, then the boss. Bubbles are handled by role. If a ranged player or healer is bubbled, ranged swap to the bubble immediately, whatever the totem priority, and then swap back to a totem. If a melee player is bubbled, melee cleave the bubble while hitting their totem. If it is out of cleave range, melee quickly swap to the bubble and then back to the totems."
        },
        {
         "label": "Step 3: 30% Totemic Resurgence",
-        "caption": "At 30% he places all 4 totems at once, and any totem already up heals to full. Save cooldowns for this and keep the same kill order."
+        "caption": "At 30% he places all 4 totems at once, and any totem already up heals to full. Save cooldowns for this and keep the same kill order and bubble rules."
        }
       ],
       "roles": {
        "tank": "Survive Wind Totems: while one lives, his melee hits stack 10% attack speed. Pick up the Raging Rumblers from Earth Totems. Save defensives for high stacks.",
-       "melee": "Stay 5+ yds apart. Kill order is the same for everyone: a bubbled melee or healer first, then Fire, Wind, a bubbled ranged player, Water, Earth.",
-       "ranged": "Same order as everyone else and 5+ yds apart. Free a bubbled melee or healer first, but a bubbled ranged player waits until Fire and Wind are dead.",
+       "melee": "Stay 5+ yds apart. Kill the totems in order: Fire, Wind, Water, Earth. If a melee player is bubbled and in cleave range, cleave the bubble while you hit your totem. If it is out of cleave range, swap to the bubble quickly, then go back to the totems.",
+       "ranged": "Stay 5+ yds apart and follow the totem order: Fire, Wind, Water, Earth. If a ranged player or healer is bubbled, swap to the bubble immediately, whatever the totem priority, then swap back to a totem.",
        "healer": "Top the raid during Fire Totems and watch the tank as Wind Totem stacks climb. If the other healer is bubbled, use cooldowns. Save more for Totemic Resurgence."
       },
       "attacks": [
@@ -205,7 +205,7 @@ canvas{display:block;width:100%;aspect-ratio:16/10}#prog{position:absolute;left:
         "type": "Kill order",
         "cd": "",
         "desc": "2 random totems at a time. Fire pulses Flame Nova, stacking +20% damage. Wind stacks his attack speed. Water bubbles a player. Earth summons Raging Rumblers.",
-        "why": "Fire stacks hurt a lot if left, Wind stacks make the boss hit faster, Water takes players out of the fight, and Earth adds are harmless if a tank holds them. That is why Method ranks them in that order."
+        "why": "Fire stacks hurt a lot if left, Wind stacks make the boss hit faster, Water takes players out of the fight, and Earth adds are harmless if a tank holds them. That is why they are killed in the order Fire, Wind, Water, Earth. Bubbles are the exception: they are freed by role as soon as they appear."
        },
        {
         "name": "Totemic Resurgence",
@@ -220,7 +220,7 @@ canvas{display:block;width:100%;aspect-ratio:16/10}#prog{position:absolute;left:
         "type": "Kill bubble",
         "cd": "",
         "desc": "Crushing Waters traps a player and damages them until the bubble is destroyed. Killing the Water Totem alone does not free them.",
-        "why": "The bubbled player is out of the fight and taking damage until the bubble is destroyed, and killing the Water Totem alone does not free them.",
+        "why": "The bubbled player is out of the fight and taking damage until the bubble is destroyed, and killing the Water Totem alone does not free them. Ranged swap to a bubbled ranged player or healer immediately, and melee cleave a bubbled melee player or swap briefly, so nobody sits in a bubble while totems die.",
         "spell": 1301177
        }
       ],
@@ -242,7 +242,7 @@ canvas{display:block;width:100%;aspect-ratio:16/10}#prog{position:absolute;left:
        }
       ],
       "tankWhy": "Method recommends one tank and an extra DPS, because more damage means the totems die faster. Two tanks also works and gives a spare for the Raging Rumblers and the Wind Totem stacks.",
-      "goal": "Kill his totems in a fixed order, then the boss. Each totem does something different (Fire stacks damage, Wind speeds him up, Water bubbles a player, Earth summons adds), and the order is by how much each one hurts if left alone. At 30% all four come out at once."
+      "goal": "Kill his totems in a fixed order, then the boss. Each totem does something different (Fire stacks damage, Wind speeds him up, Water bubbles a player, Earth summons adds), and the order is by how much each one hurts if left alone. Bubbled players are freed by role: ranged swap to them at once, melee cleave them or swap briefly. At 30% all four totems come out at once."
      },
      {
       "id": "khalith-arrax",
@@ -1475,19 +1475,19 @@ canvas{display:block;width:100%;aspect-ratio:16/10}#prog{position:absolute;left:
       "nerfBadge": "Water Cleanse",
       "animated": true,
       "summaryPills": [
-       "Tank him close to the water",
+       "Tank him at the edge, next to the water",
        "Swap tanks after every Vicious Bite",
-       "Run into the water if you get Reeking Miasma",
+       "Miasma: run to the nearest water, around pools",
        "Kathris: bring her to 40% within 30 seconds"
       ],
       "steps": [
        {
         "label": "Tank him next to the water",
-        "caption": "Pull Gharalis close to the water. Spread out so Rotting Spit pools don’t stack, but don’t stand so close to the water that you block the way to it. Swap tanks after every Vicious Bite, which is a heavy hit plus a strong bleed."
+        "caption": "Pull Gharalis to the edge of the room, right next to the water, not the middle. Tanks and melee stay on him. Ranged and healers stand along the shore a few steps from the water. Spread out so Rotting Spit pools don’t stack, but don’t stand so close to the water that you block the way to it. Swap tanks after every Vicious Bite, which is a heavy hit plus a strong bleed."
        },
        {
-        "label": "Reeking Miasma: run into the water",
-        "caption": "Three players get Reeking Miasma, which only entering the water removes. Ranged and healers stay near the water, and healers focus those players because it is dangerous with Boiling Scream. If the tank gets it, swap. Keep moving with the boss to stay out of Rotting Spit pools."
+        "label": "Reeking Miasma: run to the nearest water",
+        "caption": "Three players get Reeking Miasma, which only entering the water removes. Each one runs to the nearest water, a few steps away and not across the room. The only thing to avoid on the way is the Rotting Spit pools. Ranged and healers stay near the water, and healers focus those players because it is dangerous with Boiling Scream. If the tank gets it, swap. Keep moving with the boss to stay out of Rotting Spit pools."
        },
        {
         "label": "Kathris, then Gharalis returns",
@@ -1495,9 +1495,9 @@ canvas{display:block;width:100%;aspect-ratio:16/10}#prog{position:absolute;left:
        }
       ],
       "roles": {
-       "tank": "Pull him close to the water. Swap after every Vicious Bite, and if you get Reeking Miasma. Keep moving with the boss for Rotting Spit pools. When Kathris appears, keep her close to Gharalis’s corpse.",
-       "melee": "Spread so Rotting Spit pools don’t stack. If you get Reeking Miasma, run into the water.",
-       "ranged": "Stay near the water and spread out, so Reeking Miasma can be removed quickly. Use damage cooldowns on Kathris.",
+       "tank": "Pull him to the edge of the room, right next to the water. Swap after every Vicious Bite, and if you get Reeking Miasma. Keep moving with the boss for Rotting Spit pools. When Kathris appears, keep her close to Gharalis’s corpse.",
+       "melee": "Spread so Rotting Spit pools don’t stack. If you get Reeking Miasma, run to the nearest water and go around any pools.",
+       "ranged": "Stand along the shore a few steps from the water and spread out, so Reeking Miasma can be removed quickly. If you get it, run to the nearest water around any pools. Use damage cooldowns on Kathris.",
        "healer": "Focus the Reeking Miasma targets: it is dangerous with Boiling Scream. Heal the raid through Boiling Scream and the off-tank after Vicious Bite."
       },
       "attacks": [
@@ -1674,7 +1674,7 @@ canvas{display:block;width:100%;aspect-ratio:16/10}#prog{position:absolute;left:
       "steps": [
        {
         "label": "Phase 1: Marks and Starfall",
-        "caption": "Lunar Mark hits players (3 after Dec 16) with heavy Arcane damage until dispelled, and a dispel leaves a Collapsing Star: take marked players to their assigned spot behind the raid first, then dispel. Starfall lands a couple of seconds after the cast, with a small 3-yard radius, so move together as a stack once the cast finishes."
+        "caption": "Anara starts on the outside of the inner ring, to the right of the bridge, with the raid stacked behind her. Lunar Mark hits players (3 after Dec 16) with heavy Arcane damage until dispelled, and a dispel leaves a Collapsing Star: take marked players to their assigned spot behind the raid first, then dispel. Starfall lands a couple of seconds after the cast, with a small 3-yard radius, so move together as a stack once the cast finishes."
        },
        {
         "label": "Tank dispel and Lunar Cascade",
@@ -2322,6 +2322,7 @@ canvas{display:block;width:100%;aspect-ratio:16/10}#prog{position:absolute;left:
 
 
 
+
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const ROLES=[['tank','Tank','--tank','#0ea5e9'],['melee','Melee','--melee'],['ranged','Ranged','--ranged'],['healer','Healer','--healer']];
 const CYC=8, MOVE=6;
@@ -2628,15 +2629,21 @@ function drawElderTangleclaw(ctx,t){
       const T=[tp(Math.PI*1.2,'FIRE','#f97316'),tp(Math.PI*1.8,'WIND','#eab308'),tp(Math.PI*.8,'WATER','#3b82f6'),tp(Math.PI*.2,'EARTH','#22c55e')];
       const P=[{x:cx-34,y:cy+50,r:'M',l:'M1'},{x:cx+34,y:cy+50,r:'M',l:'M2'},{x:cx-135,y:cy-2,r:'R',l:'R1'},{x:cx+4,y:cy+112,r:'H',l:'H'}];
       if(S===1){
-        const order=[['p',0],['t',0],['t',1],['p',2],['t',2],['t',3]],names=['Free the bubbled melee or healer','Fire Totem','Wind Totem','Free the bubbled ranged player','Water Totem','Earth Totem'];
-        const act=Math.min(5,Math.floor(t*6));
-        order.forEach(([k,i],n)=>{const o=k==='p'?P[i]:T[i],done=n<act;ctx.globalAlpha=done?.22:1;
-          if(k==='p'){ctx.fillStyle='rgba(56,189,248,.3)';ctx.strokeStyle='#38bdf8';ctx.lineWidth=2;ctx.beginPath();ctx.arc(o.x,o.y,19,0,7);ctx.fill();ctx.stroke()}
-          else drawBossCircle(ctx,o.x,o.y,14,o.c,'#fff','');
-          if(n===act){ctx.strokeStyle='#facc15';ctx.lineWidth=3;ctx.beginPath();ctx.arc(o.x,o.y,24+2*Math.sin(performance.now()/150),0,7);ctx.stroke()}
-          txt(String(n+1),'#fde68a',o.x,o.y-(k==='p'?26:22));if(k==='t')txt(o.l,'#fff',o.x,o.y+4);ctx.globalAlpha=1});
-        P.forEach(p=>drawRoleUnit(ctx,p.x,p.y,p.r,p.l));
-        txt('Kill '+(act+1)+' of 6: '+names[act],'#fde68a',cx,386);return}
+        const act=Math.min(7,Math.floor(t*8)),done=[act>=2,act>=4,act>=6,act>=7];
+        const pos=k=>k==='F'?T[0]:k==='W'?T[1]:k==='Wa'?T[2]:k==='E'?T[3]:k==='B'?{x:cx,y:cy}:k==='bR'?{x:cx-135,y:cy-2}:{x:cx-6,y:cy+78};
+        const mel=['F','F','W','W','bM','Wa','E','B'][act],ran=['F','bR','W','W','Wa','Wa','E','B'][act];
+        const bubs=[{x:cx-135,y:cy-2,on:act===1},{x:cx+112,y:cy-28,on:act===3},{x:cx-6,y:cy+78,on:act===4}];
+        T.forEach((o,i)=>{ctx.globalAlpha=done[i]?.22:1;drawBossCircle(ctx,o.x,o.y,14,o.c,'#fff',o.l);ctx.globalAlpha=1});
+        bubs.forEach(o=>{if(o.on){ctx.fillStyle='rgba(56,189,248,.3)';ctx.strokeStyle='#38bdf8';ctx.lineWidth=2;ctx.beginPath();ctx.arc(o.x,o.y,19,0,7);ctx.fill();ctx.stroke();txt('bubble','#7dd3fc',o.x,o.y-24)}});
+        if(act===3){ctx.strokeStyle='#fbbf24';ctx.setLineDash([4,4]);ctx.lineWidth=1.6;ctx.beginPath();ctx.moveTo(T[1].x,T[1].y);ctx.lineTo(cx+112,cy-28);ctx.stroke();ctx.setLineDash([]);txt('cleave','#fbbf24',cx+104,cy-52)}
+        drawRoleUnit(ctx,cx+112,cy-28,'M','M');drawRoleUnit(ctx,cx-6,cy+78,'M','M');
+        const mu={x:cx+34,y:cy+50},ru={x:cx+128,y:cy+30};
+        drawRoleUnit(ctx,cx-34,cy+50,'M','M');drawRoleUnit(ctx,mu.x,mu.y,'M','M');
+        drawRoleUnit(ctx,cx-135,cy-2,'R','R');drawRoleUnit(ctx,ru.x,ru.y,'R','R');drawRoleUnit(ctx,cx+52,cy+112,'H','H');
+        const aim=(u,k,c,l)=>{const q=pos(k);ctx.strokeStyle=c;ctx.lineWidth=2;ctx.setLineDash([3,3]);ctx.beginPath();ctx.moveTo(u.x,u.y);ctx.lineTo(q.x,q.y);ctx.stroke();ctx.setLineDash([]);ctx.beginPath();ctx.arc(q.x,q.y,24+2*Math.sin(performance.now()/150),0,7);ctx.stroke();txt(l,c,q.x,q.y+(l==='melee'?-30:40))};
+        aim(mu,mel,'#fbbf24','melee');aim(ru,ran,'#67e8f9','ranged');
+        const msg=['Everyone starts on the Fire Totem. Order: Fire, Wind, Water, Earth','A ranged player or healer is bubbled: ranged swap to the bubble at once','Back to the totems: Wind Totem next','Bubbled melee in cleave range: melee stay on the totem and cleave the bubble','Bubbled melee out of cleave range: melee swap to the bubble, then back','Back on the totems: Water Totem','Earth Totem','All totems dead: everyone on the boss'][act];
+        txt(msg,'#fde68a',cx,386);return}
       T.forEach(o=>{ctx.fillStyle=`rgba(239,68,68,${.2+.15*Math.sin(performance.now()/200)})`;ctx.beginPath();ctx.arc(o.x,o.y,22,0,7);ctx.fill();drawBossCircle(ctx,o.x,o.y,14,o.c,'#fff',o.l)});
       for(let i=0;i<5;i++){const a=performance.now()/700+i*1.26;ctx.fillStyle='#16a34a';ctx.beginPath();ctx.arc(T[3].x+Math.cos(a)*26,T[3].y+Math.sin(a)*26,4,0,7);ctx.fill()}
       P.forEach(p=>drawRoleUnit(ctx,p.x,p.y,p.r,p.l));
@@ -3742,19 +3749,30 @@ function drawGloomlurker(ctx,t){
   drawArrow(ctx,cx,cy,cx-48,cy-28,'#fbbf24',true);sBanner(ctx,'Renewing Fog heals the Horror near the boss, so the tank moves the boss away','#fbbf24');
 }
 function drawGharalis(ctx,t){
-  const S=state.step,cx=320,cy=205;drawCircularArena(ctx,cx,cy,152);
-  ctx.fillStyle='rgba(56,189,248,.28)';ctx.fillRect(420,cy-100,60,200);sTxt(ctx,'water','#7dd3fc',450,cy-108);
-  const bx=S===2?250:350,by=cy;
-  if(S<2){drawBossCircle(ctx,bx,by,26,'#065f46','#a7f3d0','GHAR.');sUnit(ctx,bx-34,by,'T','T1');sUnit(ctx,bx-8,by+36,'T','T2');}
-  [[330,130,'M'],[260,170,'M'],[270,280,'R'],[360,290,'R'],[400,230,'H'],[390,150,'H']].forEach(([x,y,r])=>{if(S<2)sUnit(ctx,x,y,r,r)});
-  if(S===0){[[300,260],[290,120],[210,215]].forEach(([x,y])=>sRing(ctx,x,y,18,'#84cc16',false,'rgba(132,204,22,.25)'));sTxt(ctx,'Rotting Spit pools: keep moving, don\u2019t stack them','#bef264',250,350);
-    sBanner(ctx,'Tank him close to the water. Swap tanks after every Vicious Bite','#a7f3d0');return}
-  if(S===1){const k=sm(t);[[330,130],[400,230],[270,280]].forEach(([x,y],i)=>{const px=lp(x,430,k),py=lp(y,y,k);sUnit(ctx,px,py,'R','Mia');sRing(ctx,px,py,14,'#a3e635')});
-    sBanner(ctx,'Reeking Miasma: the marked players run into the water to remove it','#7dd3fc');return}
-  drawBossCircle(ctx,300,cy+20,18,'#312e81','#c7d2fe','KATH.');sTxt(ctx,'Gharalis\u2019s corpse','#9ca3af',300,cy+64);
-  sUnit(ctx,300,cy-20,'T','T1');[[260,170],[340,170],[280,260],[330,260]].forEach(([x,y])=>sUnit(ctx,x,y,'R','R'));[[262,222],[338,222]].forEach(([x,y])=>sUnit(ctx,x,y,'M','M'));[[240,300],[360,300]].forEach(([x,y])=>sUnit(ctx,x,y,'H','H'));
-  ctx.fillStyle='#fbbf24';ctx.fillRect(220,80,200*(1-t*.6),6);sTxt(ctx,'30 seconds to bring her to 40%','#fbbf24',320,72);
-  sBanner(ctx,'Keep Kathris close to Gharalis\u2019s corpse and get her to 40%','#c7d2fe');
+  const S=state.step,cx=320,cy=205,A0=-.75,A1=1.15,BX=405,BY=145;
+  drawCircularArena(ctx,cx,cy,152);
+  ctx.save();ctx.strokeStyle='rgba(56,189,248,.32)';ctx.lineWidth=26;ctx.beginPath();ctx.arc(cx,cy,139,A0,A1);ctx.stroke();ctx.restore();
+  sTxt(ctx,'water','#7dd3fc',cx+174*Math.cos(.55),cy+174*Math.sin(.55)+4);
+  const near=(x,y)=>{let a=Math.atan2(y-cy,x-cx);a=Math.max(A0,Math.min(A1,a));return[cx+135*Math.cos(a),cy+135*Math.sin(a)]};
+  if(S===2){
+    drawBossCircle(ctx,BX,BY,18,'#312e81','#c7d2fe','KATH.');sTxt(ctx,'Gharalis\u2019s corpse','#9ca3af',BX,BY+34,'11px Atkinson Hyperlegible, sans-serif');
+    sUnit(ctx,376,164,'T','T1');[[368,126],[350,160]].forEach(([x,y])=>sUnit(ctx,x,y,'M','M'));
+    [[352,112],[335,180],[422,192]].forEach(([x,y])=>sUnit(ctx,x,y,'R','R'));[[372,218],[336,244]].forEach(([x,y])=>sUnit(ctx,x,y,'H','H'));
+    ctx.fillStyle='#fbbf24';ctx.fillRect(200,80,200*(1-t*.6),6);sTxt(ctx,'30 seconds to bring her to 40%','#fbbf24',300,72);
+    sBanner(ctx,'Keep Kathris close to Gharalis\u2019s corpse and get her to 40%','#c7d2fe');return}
+  drawBossCircle(ctx,BX,BY,26,'#065f46','#a7f3d0','GHAR.');sUnit(ctx,376,164,'T','T1');sUnit(ctx,392,190,'T','T2');
+  [[320,175],[300,285],[440,210]].forEach(([x,y])=>sRing(ctx,x,y,18,'#84cc16',false,'rgba(132,204,22,.25)'));
+  const Mu=[[368,128],[350,160]],Ru=[[405,232],[380,262],[345,285]],Hu=[[352,215],[322,252]];
+  const k=S===1?sm(Math.min(1,t*1.25)):0,car=(x,y,r)=>{const[tx,ty]=near(x,y);const px=lp(x,tx,k),py=lp(y,ty,k);
+    ctx.strokeStyle='rgba(163,230,53,.7)';ctx.setLineDash([4,4]);ctx.lineWidth=1.6;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(tx,ty);ctx.stroke();ctx.setLineDash([]);
+    sUnit(ctx,px,py,r,'Mia');sRing(ctx,px,py,14,k>.97?'#38bdf8':'#a3e635')};
+  Mu.forEach(([x,y],i)=>{if(S===1&&i===0)car(x,y,'M');else sUnit(ctx,x,y,'M','M')});
+  Ru.forEach(([x,y],i)=>{if(S===1&&i!==1)car(x,y,'R');else sUnit(ctx,x,y,'R','R')});
+  Hu.forEach(([x,y])=>sUnit(ctx,x,y,'H','H'));
+  if(S===0){sTxt(ctx,'Rotting Spit pools: keep moving, don\u2019t stack them','#bef264',250,350);
+    sBanner(ctx,'Tank him at the edge, right next to the water. Swap tanks after every Vicious Bite','#a7f3d0');return}
+  sTxt(ctx,'each runs to the nearest water','#bef264',250,350);
+  sBanner(ctx,'Reeking Miasma: marked players run to the nearest water, around the pools','#7dd3fc');
 }
 function drawKathris(ctx,t){
   const S=state.step,cx=320,cy=205;drawCircularArena(ctx,cx,cy,152);
@@ -3772,29 +3790,31 @@ function drawKathris(ctx,t){
   sBanner(ctx,'Ghosts are placed far from Kathris in a loose stack: stun, cleave and kill them before they reach him','#ddd6fe');
 }
 function drawAnara(ctx,t){
-  const S=state.step,cx=320,cy=205;drawCircularArena(ctx,cx,cy,152);
-  ctx.fillStyle='#78716c';ctx.fillRect(cx-8,cy+70,16,80);sTxt(ctx,'bridge','#a8a29e',cx+30,cy+144,'11px Atkinson Hyperlegible, sans-serif');
+  const S=state.step,cx=320,cy=205,BX=cx+66,BY=cy-42;drawCircularArena(ctx,cx,cy,152);
+  ctx.fillStyle='#78716c';ctx.fillRect(cx-8,cy+58,16,92);sTxt(ctx,'bridge','#a8a29e',cx+30,cy+144,'11px Atkinson Hyperlegible, sans-serif');
+  sRing(ctx,cx,cy,56,'rgba(148,163,184,.45)',true);sTxt(ctx,'inner ring','#94a3b8',cx,cy+44,'11px Atkinson Hyperlegible, sans-serif');
   const k1=S===1?sm(Math.min(1,t/.35)):0,k2=S===1?sm(Math.max(0,Math.min(1,(t-.45)/.2))):0;
-  const by=S===1?lp(cy-62,cy-30,k2):cy-62;
-  drawBossCircle(ctx,cx,by,26,S===2?'#312e81':'#1d4ed8',S===2?'#c7d2fe':'#bfdbfe','ANARA');
-  const run=k1*(1-k2),tx=lp(cx+34,cx+100,run),ty=lp(by,cy-100,run);
-  sUnit(ctx,tx,ty,'T','T1');sUnit(ctx,cx-34,by,'T','T2');
-  if(S===0){const stack=sm(t)*60,sx=cx-stack;
-    [[sx-30,cy+10,'M'],[sx+20,cy+10,'M'],[sx-40,cy+40,'R'],[sx,cy+40,'R'],[sx+40,cy+40,'H'],[sx-10,cy+66,'H']].forEach(([x,y,r])=>sUnit(ctx,x,y,r,r));
-    sRing(ctx,cx+110,cy+50,18,'#93c5fd',false,'rgba(147,197,253,.3)');
-    const mk=sm(t),mx=lp(cx+60,cx+24,mk);drawArrow(ctx,cx+60,cy+110,cx+26,cy+112,'#fde68a',true);
-    sUnit(ctx,mx,cy+110+2*mk,'R','Mark');sTxt(ctx,'marked: walk behind the raid toward the bridge, then dispel','#fde68a',cx+20,cy+158,'11px Atkinson Hyperlegible, sans-serif');
+  const bx=S===1?lp(BX,cx,k2):BX,by=S===1?lp(BY,cy-10,k2):BY;
+  drawBossCircle(ctx,bx,by,26,S===2?'#312e81':'#1d4ed8',S===2?'#c7d2fe':'#bfdbfe','ANARA');
+  const run=k1*(1-k2),tx=lp(bx+34,cx+84,run),ty=lp(by,cy-110,run);
+  sUnit(ctx,tx,ty,'T','T1');sUnit(ctx,bx-34,by,'T','T2');
+  const RD=(x0)=>[[x0-30,cy+30,'M'],[x0+20,cy+30,'M'],[x0-40,cy+60,'R'],[x0,cy+60,'R'],[x0+40,cy+60,'H'],[x0-10,cy+86,'H']];
+  if(S===0){const sx=BX-sm(t)*60;
+    RD(sx).forEach(([x,y,r])=>sUnit(ctx,x,y,r,r));
+    sRing(ctx,cx+132,cy+58,18,'#93c5fd',false,'rgba(147,197,253,.3)');
+    const mk=sm(t),mx=lp(cx+60,cx+24,mk);drawArrow(ctx,cx+60,cy+118,cx+26,cy+120,'#fde68a',true);
+    sUnit(ctx,mx,cy+118+2*mk,'R','Mark');sTxt(ctx,'marked: walk behind the raid toward the bridge, then dispel','#fde68a',cx+20,cy+160,'11px Atkinson Hyperlegible, sans-serif');
     sBanner(ctx,'Starfall lands 2 seconds after the cast: the stack moves together once it finishes','#bfdbfe');return}
   if(S===1){
-    [[cx-30,cy+10,'M'],[cx+20,cy+10,'M'],[cx-40,cy+40,'R'],[cx,cy+40,'R'],[cx+40,cy+40,'H'],[cx-10,cy+66,'H']].forEach(([x,y,r])=>sUnit(ctx,x,y,r,r));
+    RD(BX).forEach(([x,y,r])=>sUnit(ctx,x,y,r,r));
     if(t>.3&&t<.45)sRing(ctx,tx,ty,26,'#fca5a5',false,'rgba(252,165,165,.25)');
     if(t>.62){for(let i=0;i<3;i++){const r=(t-.62)/.38*170-i*40;if(r>4)sRing(ctx,cx,by,r,'rgba(147,197,253,.5)')}}
-    sTxt(ctx,t<.45?'Lunar Fire: the tank runs off to dispel it':'Lunar Cascade: 3 waves, heal through or hide under the bridge','#bfdbfe',cx,cy+110);
+    sTxt(ctx,t<.45?'Lunar Fire: the tank runs off to dispel it':'Lunar Cascade: 3 waves, heal through or hide under the bridge','#bfdbfe',cx,cy+112);
     sBanner(ctx,'Tank dispels Lunar Fire away from the group, then Lunar Cascade at about 50%','#bfdbfe');return}
   const pull=sm(t);
-  [[200,255,'M'],[440,255,'M'],[205,300,'R'],[435,300,'R'],[260,335,'H'],[380,335,'H']].forEach(([x,y,r])=>sUnit(ctx,lp(x,cx,pull*.38),lp(y,by,pull*.38),r,r));
-  sRing(ctx,cx,by,32+170*(1-pull),'rgba(99,102,241,.45)',true);
-  sTxt(ctx,'Shadow Mass: instant death','#fca5a5',cx,by-44,'11px Atkinson Hyperlegible, sans-serif');
+  [[200,255,'M'],[440,255,'M'],[205,300,'R'],[435,300,'R'],[260,335,'H'],[380,335,'H']].forEach(([x,y,r])=>sUnit(ctx,lp(x,bx,pull*.38),lp(y,by,pull*.38),r,r));
+  sRing(ctx,bx,by,32+170*(1-pull),'rgba(99,102,241,.45)',true);
+  sTxt(ctx,'Shadow Mass: instant death','#fca5a5',bx-14,by-44,'11px Atkinson Hyperlegible, sans-serif');
   sBanner(ctx,'Phase 2, about 2:30: Singularity pulls everyone in. Touching the Shadow Mass is instant death','#c7d2fe');
 }
 function drawMinderel(ctx,t){
@@ -3943,6 +3963,55 @@ const HUD={
  'wild-king':(ctx,t,S)=>hudChips(ctx,['Spider','Thunder Lizard','Dread Raven','Wild Form at 45%'],S)
 };
 
+
+/* Ability callouts: a pill at the top right names the ability being cast, so every ability in the text is also on the map */
+const CALL={
+ 'chillhowl:0':['Stalagmite Upheaval: erupts within 5 yds of random players','Snowlder Toss: one player targeted, landing knocks back 5 yds'],
+ 'chillhowl:1':['Frigid Squall: pulls you in, Blizzard ticks','Furious Smash: heavy hit within 20 yds'],
+ 'chillhowl:2':['Furious Smash leaves a damage puddle'],
+ 'elder-tangleclaw:1':['Crushing Waters: bubbled player takes damage until the bubble dies'],
+ 'elder-tangleclaw:2':['Totemic Resurgence: all 4 totems, any up heal to full'],
+ 'khalith-arrax:0':['Fixate: Khalith chases one player only','Dreadful Pierce: heavy hit on the tank'],
+ 'khalith-arrax:1':['Coiled Gallows: webs a player, break it','Ruinous Blight: raid-wide, heal then dispel'],
+ 'khalith-arrax:2':['Berserk: when one spider dies the other enrages'],
+ 'well-of-sorrow:0':['Hydraulic Press: instant heavy hit on the tank'],
+ 'well-of-sorrow:2':['Merciless Flood: raid-wide Frost, top off first'],
+ 'ravus-darlissa:0':['Eternal Bondage: the bosses share health','Passion Nova: raid-wide, harder if bosses are within 30 yds','Ravish: heavy Physical hit on a tank'],
+ 'ravus-darlissa:1':['Heartbreak: a charmed player within 15 yds of a boss dies or is hurt badly'],
+ 'ravus-darlissa:2':['Wicked Discharge: ground pools, stay out'],
+ 'dellynar-songwood:2':['Inexorable Advance: blasts within 10 yds leave Overflowing Mana pools','Astral Presence: time stops, everyone stunned'],
+ 'sonya-darkhallow:1':['Enveloping Shadows: ambush knives aimed at a spot','Fan of Knives: raid damage plus a bleed'],
+ 'umbrinoth:2':['Nether Tear: a portal keeps summoning Fel Imps'],
+ 'bandalar:0':['Thorns Aura: melee take a little damage hitting him'],
+ 'bandalar:1':['Force of Nature: seven Treants, add tanks pick them up'],
+ 'ancient-of-decay:0':['Putrid Strike: instant slam on the tank (about 3k)'],
+ 'time-lost-battalion:0':['Fel Kindling: fire on several players, dispel them'],
+ 'sylvestris-dusksong:0':['Ricochet: bounces up to 20 times, stay spread','Rain of Arrows: move out if you are targeted'],
+ 'sylvestris-dusksong:1':['Elune\u2019s Grace: Sylvestris immune, Stormwraith active','Ruination: curse, decurse it right away'],
+ 'sylvestris-dusksong:2':['Lightning Aura: constant damage within 10 yds of Stormwraith'],
+ 'old-gloomlurker:0':['Gruesome Wail: about 1.7k to everyone within 30 yds','Mournful Blow: knocks the tank back and wipes threat'],
+ 'old-gloomlurker:1':['Beseech the Mists: a Horror within 50 yds of the boss','Writhing Agony: raid damage while it lives'],
+ 'gharalis-abyssal:1':['Boiling Scream: raid-wide, ticks every 2s for 30s'],
+ 'gharalis-abyssal:2':['Unstable Possession: if she re-enters, +5% dealt and +20% taken'],
+ 'kathris-haunted:0':['Haunt: short cast, then raid-wide pulses'],
+ 'elder-minderel:0':['Strength of the Moon: Huntresses +15% damage when near each other'],
+ 'elder-minderel:1':['Lunar Rage: 2,600 at once, then 2,000/s for 15s','Lucent Beam: hits anyone standing in the beam'],
+ 'elder-minderel:4':['Faerie Fire: \u22124,125 armor, tanks swap','Moonfire: can\u2019t be dispelled, use HoTs','Prismatic Affliction: dispel it','Cyclone: stuns and cuts healing taken by 75%'],
+ 'tracker-stillwind:0':['Pierce Armor: stacks on the tank, manage it'],
+ 'tracker-stillwind:1':['Serrated Barb: bleed on 5 targets'],
+ 'council-of-thorns:1':['Tiger\u2019s Fury: +30% Physical, a Hunter removes it','Maul: very heavy hit on Baelin\u2019s tank'],
+ 'council-of-thorns:2':['Starsurge: about 3,900 Arcane on her target','Force of Nature: Sendariel\u2019s Treants, AoE them'],
+ 'nythus-dreambound:1':['Rootbound Agony: Nature damage to everyone every 2s'],
+ 'wild-king:0':['Silken Tomb: roots 5 players, cocoons spawn on them','Malignancy: poison on 5 players, dispel it'],
+ 'wild-king:3':['Dreamfall: Nature damage to the whole raid every 2s']
+};
+function drawCall(ctx,t,list){
+  const i=Math.min(list.length-1,Math.floor(t*list.length*.999)),txt=list[i];
+  ctx.save();ctx.font='bold 11.5px Atkinson Hyperlegible, sans-serif';const w=Math.min(400,ctx.measureText(txt).width+30),x=632-w,y=46;
+  ctx.fillStyle='rgba(12,18,15,.88)';ctx.strokeStyle='rgba(251,191,36,.65)';ctx.lineWidth=1.2;ctx.beginPath();ctx.roundRect(x,y,w,22,11);ctx.fill();ctx.stroke();
+  ctx.fillStyle='#fbbf24';ctx.beginPath();ctx.arc(x+12,y+11,3.5,0,7);ctx.fill();
+  ctx.fillStyle='#fef3c7';ctx.textAlign='left';ctx.textBaseline='middle';ctx.fillText(txt,x+22,y+11.5,w-28);ctx.restore();
+}
 const DRAW={'elder-tangleclaw':drawElderTangleclaw,'ancient-of-decay':drawAncientOfDecay,chillhowl:drawChillhowl,amethrax:drawAmethrax,bandalar:drawBandalar,'ravus-darlissa':drawRavusDarlissa,'dellynar-songwood':drawDellynar,'sonya-darkhallow':drawSonya,umbrinoth:drawUmbrinoth,'khalith-arrax':drawKhalith,'well-of-sorrow':drawWell,'time-lost-battalion':drawTLB,'sylvestris-dusksong':drawSylvestris,'old-gloomlurker':drawGloomlurker,'gharalis-abyssal':drawGharalis,'kathris-haunted':drawKathris,'anara-chillwind':drawAnara,'elder-minderel':drawMinderel,'tracker-stillwind':drawTracker,'council-of-thorns':drawCouncil,'nythus-dreambound':drawNythus,'wild-king':drawWildKing};
 /* One clock for every boss: ease in, hold the finished picture, fade out, fade in. No hard loop snap. */
 function frame(ts){
@@ -3957,7 +4026,7 @@ function frame(ts){
   for(let g=0;g<=640;g+=40){ctx.beginPath();ctx.moveTo(g,0);ctx.lineTo(g,400);ctx.stroke()}for(let g=0;g<=400;g+=40){ctx.beginPath();ctx.moveTo(0,g);ctx.lineTo(640,g);ctx.stroke()}
   const k=state.clock,al=k<.4?k/.4:k>CYC-.6?(CYC-k)/.6:1;
   ctx.globalAlpha=Math.max(0,al);
-  UC={};const f=DRAW[b.id]||drawGeneric;f(ctx,sm(k/MOVE));const hf=HUD[b.id];if(hf)hf(ctx,sm(k/MOVE),state.step);
+  UC={};const f=DRAW[b.id]||drawGeneric;f(ctx,sm(k/MOVE));const hf=HUD[b.id];if(hf)hf(ctx,sm(k/MOVE),state.step);const cl=CALL[b.id+':'+state.step];if(cl)drawCall(ctx,sm(k/MOVE),cl);
   ctx.globalAlpha=1;$('#prog').style.width=(k/CYC*100)+'%';
 }
 render();requestAnimationFrame(frame);
