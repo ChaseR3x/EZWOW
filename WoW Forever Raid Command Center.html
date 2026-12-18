@@ -44,6 +44,7 @@ canvas{display:block;width:100%;aspect-ratio:16/10}#prog{position:absolute;left:
 .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
 .roles{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
 .role{background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--c);border-radius:12px;padding:14px 16px}.role h3{font-size:20px;margin-bottom:6px;color:var(--c)}.role p{margin:0;max-width:62ch}
+.bar [aria-current=page]{background:var(--raise);outline:2px solid var(--hj)}.cred{display:grid;gap:10px;margin:0;padding:0;list-style:none}.cred li{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px}.cred h3{margin:0 0 2px;font-size:18px}.cred h3 a{color:inherit}.cred .by{margin:0 0 6px;color:var(--mute);font-size:15px}.cred .pg{margin:6px 0 0;line-height:1.9}.cred .pg a{display:inline-block;margin-right:12px}.cred .pg b{font-weight:600;margin-right:6px}
 .atk{list-style:none;margin:0;padding:0;display:grid;gap:8px}.atk li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 16px}
 .atk b{font-size:18px}.atk .k{color:var(--hj);text-align:right}.atk p{grid-column:1/-1;margin:0;color:var(--mute)}.atk .why{color:var(--text)}.atk .why b{color:var(--hj);font-size:inherit}.atk a.spell{color:inherit;text-decoration:underline dotted;text-underline-offset:3px}
 .note{background:var(--panel);border-left:4px solid var(--hj);border-radius:6px;padding:12px 16px;margin:0 0 10px}a{color:var(--bd)}
@@ -60,7 +61,7 @@ canvas{display:block;width:100%;aspect-ratio:16/10}#prog{position:absolute;left:
   <div id="list"></div>
 </nav>
 <main>
-  <div class="bar"><button id="menu" aria-label="Open boss list">Bosses</button><button data-go="overview">All bosses</button><span class="sp"></span><button id="prev">Previous</button><button id="next">Next</button><button id="theme">Light mode</button></div>
+  <div class="bar"><button id="menu" aria-label="Open boss list">Bosses</button><button data-go="overview">All bosses</button><button data-go="credits" id="credBtn">Credits</button><span class="sp"></span><button id="prev">Previous</button><button id="next">Next</button><button id="theme">Light mode</button></div>
   <div id="view"></div>
 </main>
 <script>
@@ -2393,13 +2394,37 @@ ${b.noGuide?`<section><p class="note"><b>No published strategy yet.</b> ${esc(b.
 <section><h2>Abilities to know</h2><ul class="atk">${b.attacks.map(a=>`<li><b><a class="spell" href="${wh(a)}" target="_blank" rel="noopener" title="${a.spell?'Spell page on Wowhead':'Search Wowhead for this spell'}">${esc(a.name)}</a></b><span class="k">${esc(a.type)}${a.cd?', '+esc(a.cd):''}</span><p>${esc(a.desc)}</p>${a.why?`<p class="why"><b>Why:</b> ${esc(a.why)}</p>`:''}</li>`).join('')}</ul></section>
 ${b.hotfixes||links?`<section><h2>Latest changes</h2><p class="note">${b.src?'Strategy checked on Dec 17 against: '+b.src.map(l=>`<a href="${l.url}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join(', ')+'.':'Hotfix numbers match the Dec 16 changelog. The strategy text has not been checked against current guides yet.'}</p>${b.hotfixes?`<p class="note">${esc(b.hotfixes)}</p>`:''}${links?`<p>Video walkthrough: ${links}</p>`:''}</section>`:''}`;
 }
+function credits(){
+  const M=[
+   ['method.gg','Method','https://www.method.gg/','Jurdi (byline on the Time-Lost Battalion page). Other pages may credit other writers.','Main strategy, tank and role text, and ability numbers for 16 fights.'],
+   ['mobalytics.gg','Mobalytics','https://mobalytics.gg/wow-forever','Progress Raid Team (byline on the Time-Lost Battalion page).','Cross-checks for Time-Lost Battalion, Kathris, Elder Minderel and the Wild King.'],
+   ['conquestcapped.com','Conquest Capped','https://conquestcapped.com/guides/wow-forever/','Dmitro (byline on the Time-Lost Battalion page).','Ability numbers and positions for Tangleclaw, Khalith, Amethrax, Time-Lost Battalion and Tracker.'],
+   ['warcrafttavern.com','Warcraft Tavern','https://www.warcrafttavern.com/forever/','Luxrah (byline on the Time-Lost Battalion page).','Cross-checks for Khalith, Amethrax and Time-Lost Battalion.'],
+   ['icy-veins.com','Icy Veins','https://www.icy-veins.com/wow-forever/','Anshlun, guide author (Ravus and Darlissa page).','Ability lists for the four Barrow Deeps prison and secret fights.'],
+   ['umbralmarket.com','Umbral Market','https://umbralmarket.com/forever/','No individual author listed. Site analysis of raid logs.','Positions and numbers for Ravus, Del\u2019lynar, Sonya and Umbrinoth.'],
+   ['kami-labs.fr','Kami Labs','https://kami-labs.fr/en/wow-forever/','Article by Kami, summarizing a kill video by Kesslive.','Prison boss positions. Original video: https://www.youtube.com/watch?v=e_F6LZ54XaI'],
+   ['timesaver.gg','Timesaver','https://timesaver.gg/','Sam Okonkwo (Bandalar page).','Bandalar and Umbrinoth cross-checks.'],
+   ['destructoid.com','Destructoid','https://www.destructoid.com/','Rhenn Taguiam (Anara Chillwind page).','Anara Chillwind cross-check.'],
+   ['youtube.com','YouTube kill and guide videos','https://www.youtube.com/','Mostly Skook (Barrow Deeps and Hyjal guides). The creator of the \u201c30-Second Hyjal Guides\u201d video is not listed here.','Boss positions where text guides give none. Timestamped links are on each boss page.']];
+  const seen={};
+  const rows=M.map(([host,name,home,by,use])=>{
+    const pages=[];BOSSES.forEach(b=>(b.src||[]).concat(b.links||[]).forEach(l=>{
+      if(!l.url.replace(/^https?:\/\/(www\.)?/,'').startsWith(host))return;
+      const key=host+'|'+l.url.replace(/&t=\d+s/,'');
+      if(host==='youtube.com'){const o=seen[key];if(o){if(!o.names.includes(b.name))o.names.push(b.name);return}}
+      const e={url:l.url.replace(/&t=\d+s/,''),label:l.label,names:[b.name]};if(host==='youtube.com')seen[key]=e;pages.push(e)}));
+    const body=host==='youtube.com'?pages.map(e=>`<a href="${e.url}" target="_blank" rel="noopener">${esc(e.label)}</a><span style="color:var(--mute)"> (${esc(e.names.join(', '))})</span>`).join('<br>')
+      :pages.map(e=>`<a href="${e.url}" target="_blank" rel="noopener">${esc(e.names[0])}</a>`).join('');
+    return `<li><h3><a href="${home}" target="_blank" rel="noopener">${esc(name)}</a></h3><p class="by"><b>Author:</b> ${esc(by)}</p><p class="by">${esc(use)}</p>${body?`<p class="pg">${body}</p>`:''}</li>`}).join('');
+  return `<header><h1>Credits</h1><p class="lead">Everyone whose guides and videos this page is built on.</p></header><section class="credits"><p class="note"><b>Built entirely with AI.</b> This whole page, including the text, animations and maps, was made by an AI (Claude). AI can make mistakes. Check anything important against the original guides linked below or against the game itself.</p><p class="note">This page is built from other people\u2019s work. Every guide, video and database below was read for these fights. Author names are the bylines I could see on one page of each site, so other pages there may credit other people.</p><ul class="cred">${rows}<li><h3><a href="https://www.wowhead.com/forever" target="_blank" rel="noopener">Wowhead</a></h3><p class="by">Spell database. No individual authors.</p><p class="by">Every ability name on a boss page links to its Wowhead spell page or a Wowhead search.</p></li></ul><p class="note">Animations, wording and layout on this page are my own summaries. Where guides give no positions, the maps are schematic.</p></section>`;
+}
 function syncStep(){const b=bossNow();if(!b)return;$$('[data-step]').forEach(e=>e.setAttribute('aria-current',+e.dataset.step===state.step));$('#cap').textContent=b.steps[state.step].caption}
 function render(){
-  const v=location.hash.slice(1);state.view=BOSSES.some(b=>b.id===v)?v:'overview';
+  const v=location.hash.slice(1);state.view=BOSSES.some(b=>b.id===v)?v:(v==='credits'?'credits':'overview');$('#credBtn').setAttribute('aria-current',state.view==='credits'?'page':'false');
   state.step=0;state.clock=0;list();
-  const b=bossNow();$('#view').innerHTML=b?boss(b):overview();
+  const b=bossNow();$('#view').innerHTML=b?boss(b):state.view==='credits'?credits():overview();
   if(b)syncStep();
-  document.title=(b?b.name+' | ':'')+'WoW Forever Raid Command Center';
+  document.title=(b?b.name+' | ':state.view==='credits'?'Credits | ':'')+'WoW Forever Raid Command Center';
   scrollTo(0,0);$('#nav').classList.remove('open');
 }
 function nudge(d){const i=BOSSES.findIndex(b=>b.id===state.view);const n=BOSSES[(i<0?(d>0?-1:0):i)+d];if(n)location.hash=n.id}
