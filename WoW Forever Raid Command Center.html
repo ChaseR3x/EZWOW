@@ -1594,28 +1594,32 @@ canvas{display:block;width:100%;aspect-ratio:16/10}#prog{position:absolute;left:
       "animated": true,
       "summaryPills": [
        "Interrupt every Shriek",
-       "Decurse Tortured Mind within 12 seconds",
-       "At 30%, 20% and 10%: run from the center with Soul Rip and kill the ghosts"
+       "Soul Rip at 30%, 20%, 10%: 5, then 8, then 10 players",
+       "Run to your marker, stand just apart, stun and cleave the ghosts"
       ],
       "steps": [
        {
         "label": "Main phase",
-        "caption": "Interrupt every Shriek (a 2-second cast; if missed it silences everyone for 6 seconds). Tortured Mind curses players (5 after Dec 16, was 7): decurse within 12 seconds or they are mind controlled. Shrouding Bolt hits the tank hard and makes the next bolt do 100% more damage for a while, so tanks swap after every cast. Heal through Haunt."
+        "caption": "Interrupt every Shriek (a 2-second cast; if missed it silences everyone for 6 seconds). Tortured Mind curses players (5 after Dec 16, was 7): decurse within 12 seconds or they are mind controlled. Shrouding Bolt hits the tank hard and makes the next bolt do 100% more damage for a while, so tanks swap after every cast. Heal through Haunt. Mobalytics suggests tanking her near the outer edge, because she teleports to the center at each intermission and your raid then gets a head start to the walls."
        },
        {
-        "label": "Intermission at 30%, 20%, 10%",
-        "caption": "Kathris teleports to the center and casts Soul Tether: don’t stand on him, it fears you. Players with Soul Rip (5, then 8, then 10) run far away and loosely stack. After 5 seconds each one drops a shadow pool and a ghost spawns and walks toward Kathris."
+        "label": "30%: 5 Soul Rips",
+        "caption": "At 30% Kathris teleports to the center and casts Soul Tether, so don’t stand on her (it fears you). 5 players get Soul Rip and have 5 seconds to run to their pre-set markers on the far side of the room. Stand on your marker: they are spaced just far enough apart that Soul Rip’s self-damage doesn’t hit your neighbor, and close enough that the ghosts spawn clumped. After 5 seconds each player drops a shadow pool and a ghost spawns that walks toward Kathris. Stun the ghosts (they can’t be slowed) and cleave the clump down before any reach her. Every ghost that spawns gives her 2% more Shadow damage (Soul Vigor). "
        },
        {
-        "label": "Stun and kill the ghosts",
-        "caption": "Ghosts can be stunned but not slowed (a Paladin’s Holy Wrath works). Put them as far from Kathris as you can, in a loose stack so they can be cleaved. A ghost that reaches him deals massive raid damage. Each ghost also gives him permanent Soul Vigor (extra Shadow damage). At 10% you can ignore the ghosts and burn him down."
+        "label": "20%: 8 Soul Rips",
+        "caption": "At 20% Kathris teleports to the center and casts Soul Tether, so don’t stand on her (it fears you). 8 players get Soul Rip and have 5 seconds to run to their pre-set markers on the far side of the room. Stand on your marker: they are spaced just far enough apart that Soul Rip’s self-damage doesn’t hit your neighbor, and close enough that the ghosts spawn clumped. After 5 seconds each player drops a shadow pool and a ghost spawns that walks toward Kathris. Stun the ghosts (they can’t be slowed) and cleave the clump down before any reach her. After the first five ghosts she has +10% Shadow damage. Markers 6 to 8 are used as well."
+       },
+       {
+        "label": "10%: 10 Soul Rips",
+        "caption": "At 10% Kathris teleports to the center and casts Soul Tether, so don’t stand on her (it fears you). 10 players get Soul Rip and have 5 seconds to run to their pre-set markers on the far side of the room. Stand on your marker: they are spaced just far enough apart that Soul Rip’s self-damage doesn’t hit your neighbor, and close enough that the ghosts spawn clumped. After 5 seconds each player drops a shadow pool and a ghost spawns that walks toward Kathris. Stun the ghosts (they can’t be slowed) and cleave the clump down before any reach her. After 13 ghosts she has +26% Shadow damage. All 10 markers are used. Method calls these 10 ghosts brutal: you can cleave them, or ignore them, stun as many as you can and burn her down."
        }
       ],
       "roles": {
-       "tank": "Swap taunts after every Shrouding Bolt. The off-tank helps kill ghosts during intermissions. The guides don’t say which side to tank him on.",
-       "melee": "No jobs in the main phase. In intermissions, avoid Soul Tether (it fears you), run away if you have Soul Rip, and put damage and stuns on the ghosts.",
-       "ranged": "Interrupt Shriek and decurse Tortured Mind. In intermissions, run away with Soul Rip, stack loosely, and focus the ghosts.",
-       "healer": "Top the raid off when Haunt goes out. Don’t stand on Kathris in intermissions. If you get Soul Rip, run far away and loosely stack with the other targets."
+       "tank": "Swap taunts after every Shrouding Bolt. Tank her near the outer edge so the raid gets a head start when she teleports. In intermissions the off-tank helps kill ghosts. Don’t stand on her during Soul Tether.",
+       "melee": "No jobs in the main phase. In intermissions, avoid Soul Tether (it fears you). If you get Soul Rip, run to your marker. Otherwise cleave the ghost clump.",
+       "ranged": "Interrupt Shriek and decurse Tortured Mind. In intermissions, run to your marker if you have Soul Rip, otherwise focus the ghosts.",
+       "healer": "Top the raid off when Haunt goes out. If you get Soul Rip, run to your marker like everyone else. Don’t stand on Kathris in intermissions."
       },
       "attacks": [
        {
@@ -1652,8 +1656,8 @@ canvas{display:block;width:100%;aspect-ratio:16/10}#prog{position:absolute;left:
         "name": "Soul Tether + Soul Rip",
         "type": "Run away",
         "cd": "At 30%, 20%, 10%",
-        "desc": "Kathris teleports to the center. Soul Rip targets run away, and each spawns a ghost after 5s.",
-        "why": "Standing on Kathris fears you. Soul Rip damages its target and those nearby, so those players run far away and stack loosely, then a ghost spawns for each one and ghosts that reach Kathris deal massive raid damage, so you stun and kill them.",
+        "desc": "Kathris teleports to the center. 5 players get Soul Rip at 30%, 8 at 20% and 10 at 10%. After 5s each drops a pool and spawns a ghost.",
+        "why": "Soul Rip damages its target and anyone within 4 yds, so targets spread just beyond that and stay close together so their ghosts clump for cleave and stuns. A ghost that reaches Kathris deals massive raid damage.",
         "spell": 1269555
        },
        {
@@ -1682,7 +1686,7 @@ canvas{display:block;width:100%;aspect-ratio:16/10}#prog{position:absolute;left:
        }
       ],
       "tankWhy": "Two tanks, because each Shrouding Bolt makes the next one do 100% more damage for a while, so you swap after every cast. The off-tank also helps kill ghosts in intermissions.",
-      "goal": "Interrupt and swap in the main phase. At 30%, 20% and 10% she goes to the center and players with Soul Rip each create a ghost: stun and kill the ghosts before they reach her."
+      "goal": "Interrupt and swap in the main phase. At 30%, 20% and 10% she goes to the center and 5, then 8, then 10 players get Soul Rip. Each one runs to a marker and a ghost spawns there: keep them clumped, stun and cleave them before they reach her."
      },
      {
       "id": "anara-chillwind",
@@ -2351,6 +2355,7 @@ canvas{display:block;width:100%;aspect-ratio:16/10}#prog{position:absolute;left:
 
 
 
+
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const ROLES=[['tank','Tank','--tank','#0ea5e9'],['melee','Melee','--melee'],['ranged','Ranged','--ranged'],['healer','Healer','--healer']];
 const CYC=8, MOVE=6;
@@ -2397,7 +2402,7 @@ ${b.hotfixes||links?`<section><h2>Latest changes</h2><p class="note">${b.src?'St
 function credits(){
   const M=[
    ['method.gg','Method','https://www.method.gg/','Jurdi (byline on the Time-Lost Battalion page). Other pages may credit other writers.','Main strategy, tank and role text, and ability numbers for 16 fights.'],
-   ['mobalytics.gg','Mobalytics','https://mobalytics.gg/wow-forever','Progress Raid Team (byline on the Time-Lost Battalion page).','Cross-checks for Time-Lost Battalion, Kathris, Elder Minderel and the Wild King.'],
+   ['mobalytics.gg','Mobalytics','https://mobalytics.gg/wow-forever','Progress Raid Team (Time-Lost Battalion page) and Stoyven (Kathris the Haunted page).','Cross-checks for Time-Lost Battalion, Kathris, Elder Minderel and the Wild King.'],
    ['conquestcapped.com','Conquest Capped','https://conquestcapped.com/guides/wow-forever/','Dmitro (byline on the Time-Lost Battalion page).','Ability numbers and positions for Tangleclaw, Khalith, Amethrax, Time-Lost Battalion and Tracker.'],
    ['warcrafttavern.com','Warcraft Tavern','https://www.warcrafttavern.com/forever/','Luxrah (byline on the Time-Lost Battalion page).','Cross-checks for Khalith, Amethrax and Time-Lost Battalion.'],
    ['icy-veins.com','Icy Veins','https://www.icy-veins.com/wow-forever/','Anshlun, guide author (Ravus and Darlissa page).','Ability lists for the four Barrow Deeps prison and secret fights.'],
@@ -2406,6 +2411,9 @@ function credits(){
    ['timesaver.gg','Timesaver','https://timesaver.gg/','Sam Okonkwo (Bandalar page).','Bandalar and Umbrinoth cross-checks.'],
    ['destructoid.com','Destructoid','https://www.destructoid.com/','Rhenn Taguiam (Anara Chillwind page).','Anara Chillwind cross-check.'],
    ['youtube.com','YouTube kill and guide videos','https://www.youtube.com/','Mostly Skook (Barrow Deeps and Hyjal guides). The creator of the \u201c30-Second Hyjal Guides\u201d video is not listed here.','Boss positions where text guides give none. Timestamped links are on each boss page.']];
+  const known=M.map(m=>m[0]);const extra={};
+  BOSSES.forEach(b=>(b.src||[]).concat(b.links||[]).forEach(l=>{const h=l.url.replace(/^https?:\/\/(www\.)?/,'').split('/')[0];if(!known.some(k=>h.startsWith(k)))(extra[h]=extra[h]||[]).push([h,h,'https://'+h+'/','Author not recorded yet.','Used for '+b.name+'.'])}));
+  Object.keys(extra).forEach(h=>M.push(extra[h][0]));
   const seen={};
   const rows=M.map(([host,name,home,by,use])=>{
     const pages=[];BOSSES.forEach(b=>(b.src||[]).concat(b.links||[]).forEach(l=>{
@@ -3596,12 +3604,12 @@ function drawChillhowl(ctx,t){
 function drawAmethrax(ctx,t){
   const S=state.step,cx=320,cy=215,R=150;
   drawCircularArena(ctx,cx,cy,R);
-  const ang=S===2?t*.9:0,rot=(x,y)=>{const dx=x-cx,dy=y-cy;return[cx+dx*Math.cos(ang)-dy*Math.sin(ang),cy+dx*Math.sin(ang)+dy*Math.cos(ang)]};
+  const ang=S===2?t*1.6:0,rot=(x,y)=>{const dx=x-cx,dy=y-cy;return[cx+dx*Math.cos(ang)-dy*Math.sin(ang),cy+dx*Math.sin(ang)+dy*Math.cos(ang)]};
   const U=(x,y,r,l)=>{const[a,b]=rot(x,y);sUnit(ctx,a,b,r,l)};
-  const[bx,by]=rot(320,130);drawBossCircle(ctx,bx,by,24,'#7e22ce','#e9d5ff','BOSS');
-  const[tx,ty]=rot(320,84);if(S!==1)sUnit(ctx,tx,ty,'T','T1');
+  const[bx,by]=rot(320,cy-108);drawBossCircle(ctx,bx,by,24,'#7e22ce','#e9d5ff','BOSS');
+  const[tx,ty]=rot(320,cy-136);if(S!==1)sUnit(ctx,tx,ty,'T','T1');
   if(S<2){ctx.fillStyle='#475569';ctx.fillRect(250,cy-R-2,140,6);sTxt(ctx,'wall','#94a3b8',320,cy-R-8,'11px Atkinson Hyperlegible, sans-serif')}
-  [[270,190,'M','M1'],[370,190,'M','M2'],[240,240,'R','R1'],[400,240,'R','R2'],[320,262,'H','H']].forEach(([x,y,r,l])=>U(x,y,r,l));
+  [[272,188,'M','M1'],[368,188,'M','M2'],[252,248,'R','R1'],[388,248,'R','R2'],[320,268,'H','H']].forEach(([x,y,r,l])=>U(x,y,r,l));
   sTxt(ctx,'Raid stays behind the boss','#9db8a6',320,318,'12px Atkinson Hyperlegible, sans-serif');
   if(S===0){for(let k=0;k<2;k++){const p=((performance.now()/1000)+k*.5)%1;sRing(ctx,bx,by,20+p*120,`rgba(192,132,252,${.5-.4*p})`)}
     sBanner(ctx,'Tank\u2019s back to the wall. Heal the raid through the two Geode Pulses','#c4b5fd');return}
@@ -3609,8 +3617,13 @@ function drawAmethrax(ctx,t){
     ctx.fillStyle='rgba(239,68,68,.25)';ctx.beginPath();ctx.moveTo(bx,by);ctx.arc(bx,by,70,-Math.PI*.78,-Math.PI*.22);ctx.closePath();ctx.fill();
     sUnit(ctx,tx,ty,'T',k===1?'T2':'T1');sUnit(ctx,tx+60,ty+36,'T',k===1?'T1':'T2');sTxt(ctx,'waiting tank','#9db8a6',tx+60,ty+56,'10px Atkinson Hyperlegible, sans-serif');
     sBanner(ctx,'Crystal Breaker '+(k+1)+' of 3: '+(k===1?'T2 taunts and takes the 2nd hit':'T1 takes the '+(k?'3rd':'1st')+' hit against the wall'),'#fca5a5');return}
-  [[205,290],[440,255]].forEach(([x,y])=>sRing(ctx,x,y,26,'#e879f9',false,'rgba(232,121,249,.28)'));
-  sBanner(ctx,'Unstable Amethyst: move the boss and the raid clockwise, away from it','#e9d5ff');
+  // each Unstable Amethyst spawns where the boss stands, then stays fixed in the room while the boss walks clockwise
+  const at=a=>{const dx=0,dy=-108;return[cx+dx*Math.cos(a)-dy*Math.sin(a),cy+dx*Math.sin(a)+dy*Math.cos(a)]};
+  const A1=at(0),A2=at(.7);
+  sRing(ctx,A1[0],A1[1],20,'#e879f9',false,'rgba(232,121,249,.28)');sTxt(ctx,'Amethyst 1','#f0abfc',A1[0]-50,A1[1]-32,'11px Atkinson Hyperlegible, sans-serif');
+  if(ang>=.7){sRing(ctx,A2[0],A2[1],20,'#e879f9',false,'rgba(232,121,249,.28)');sTxt(ctx,'Amethyst 2','#f0abfc',A2[0]+10,A2[1]-34,'11px Atkinson Hyperlegible, sans-serif')}
+  const ca=ang+.35;drawArrow(ctx,cx+80*Math.sin(ang-.1),cy-80*Math.cos(ang-.1),cx+80*Math.sin(ca),cy-80*Math.cos(ca),'#e9d5ff',true);
+  sBanner(ctx,'Each Amethyst stays where the boss stood. Walk boss and raid clockwise away from it','#e9d5ff');
 }
 function drawBandalar(ctx,t){
   const S=state.step,cx=320,cy=210;drawCircularArena(ctx,cx,cy,152);
@@ -3860,19 +3873,36 @@ function drawGharalis(ctx,t){
   sBanner(ctx,'Reeking Miasma: marked players run to the nearest water, around the pools','#7dd3fc');
 }
 function drawKathris(ctx,t){
-  const S=state.step,cx=320,cy=205;drawCircularArena(ctx,cx,cy,152);
-  if(S===0){drawBossCircle(ctx,cx,cy-30,24,'#4c1d95','#ddd6fe','KATH.');sUnit(ctx,cx-26,cy-4,'T','T1');sUnit(ctx,cx+26,cy-4,'T','T2');
-    [[220,230,'M'],[420,230,'M'],[260,290,'R'],[380,290,'R'],[320,300,'H']].forEach(([x,y,r])=>sUnit(ctx,x,y,r,r));
+  const S=state.step,cx=320,cy=205,small='11px Atkinson Hyperlegible, sans-serif';drawCircularArena(ctx,cx,cy,152);
+  if(S===0){drawBossCircle(ctx,cx,cy-96,24,'#4c1d95','#ddd6fe','KATH.');sUnit(ctx,cx-30,cy-68,'T','T1');sUnit(ctx,cx+30,cy-68,'T','T2');
+    sTxt(ctx,'Tank near the edge: she teleports to the center at 30%','#c4b5fd',cx,cy-134,small);
+    [[240,215,'M'],[400,215,'M'],[260,285,'R'],[380,285,'R'],[320,300,'H']].forEach(([x,y,r])=>sUnit(ctx,x,y,r,r));
     sBanner(ctx,'Interrupt every Shriek. Swap tanks after every Shrouding Bolt. Decurse Tortured Mind','#ddd6fe');return}
-  drawBossCircle(ctx,cx,cy,24,'#4c1d95','#ddd6fe','KATH.');sRing(ctx,cx,cy,44,'rgba(167,139,250,.5)',true);sTxt(ctx,'Soul Tether: don\u2019t stand on him','#ddd6fe',cx,cy-34);
-  const tg=[[200,130],[185,205],[200,280]];
-  if(S===1){tg.forEach(([x,y],i)=>{const k=sm(Math.min(1,t*1.5)),px=lp(250+i*10,x,k),py=lp(150+i*40,y,k);sUnit(ctx,px,py,'R','Rip');sRing(ctx,px,py,24,'rgba(244,114,182,.3)',true)});
-    [[400,205,'T','T1'],[412,168,'M','M'],[412,242,'M','M'],[430,140,'H','H'],[430,270,'H','H'],[445,205,'R','R']].forEach(([x,y,r,l])=>sUnit(ctx,x,y,r,l));sTxt(ctx,'Soul Rip targets run far away and loosely stack','#f9a8d4',200,352);sBanner(ctx,'At 30%, 20%, 10%: Soul Rip targets run away from the center','#f9a8d4');return}
-  const G=[[200,130],[185,205],[200,280]],mv=sm(Math.min(1,t/.45))*.2,stun=t>.45,fade=t>.85?1-(t-.85)/.15:1;
-  G.forEach(([x,y])=>{const gx=lp(x,cx,mv),gy=lp(y,cy,mv);ctx.save();ctx.globalAlpha*=fade;ctx.fillStyle='rgba(196,181,253,.85)';ctx.beginPath();ctx.arc(gx,gy,8,0,7);ctx.fill();if(stun)sRing(ctx,gx,gy,14,'#7dd3fc',true);ctx.restore()});
-  if(stun)sTxt(ctx,t>.85?'ghosts dead':'ghosts stunned, being killed','#7dd3fc',200,335);
-  sUnit(ctx,252,205,'T','T2');sUnit(ctx,252,229,'M','M');sUnit(ctx,250,253,'R','R');sUnit(ctx,292,284,'H','H');
-  sBanner(ctx,'Ghosts are placed far from Kathris in a loose stack: stun, cleave and kill them before they reach him','#ddd6fe');
+  // intermissions: S1 = 30% (5), S2 = 20% (8), S3 = 10% (10)
+  const N=[0,5,8,10][S],pct=['','30%','20%','10%'][S];
+  const slots=[[196,205],[224,205],[210,177],[210,233],[168,205],[252,205],[182,177],[238,177],[182,233],[238,233]];
+  drawBossCircle(ctx,cx,cy,24,'#4c1d95','#ddd6fe','KATH.');sRing(ctx,cx,cy,44,'rgba(167,139,250,.45)',true);
+  sTxt(ctx,'Soul Tether (fears)','#ddd6fe',cx,cy-52,small);
+  // markers
+  slots.forEach(([x,y],i)=>{const used=i<N;ctx.save();ctx.globalAlpha=used?1:.28;ctx.strokeStyle='#f9a8d4';ctx.lineWidth=1.5;ctx.strokeRect(x-11,y-11,22,22);ctx.fillStyle='rgba(244,114,182,.12)';ctx.fillRect(x-11,y-11,22,22);ctx.restore()});
+  sTxt(ctx,'Soul Rip markers','#f9a8d4',210,142,small);
+  const run=sm(Math.min(1,t/.3)),rip=t>.38,since=Math.max(0,(t-.38)/.62);
+  // starting spots: around the boss
+  for(let i=0;i<N;i++){const a=i/N*6.283+.4,sx=cx+Math.cos(a)*88,sy=cy+Math.sin(a)*70,[mx,my]=slots[i];
+    const px=lp(sx,mx,run),py=lp(sy,my,run);
+    if(!rip){sUnit(ctx,px,py,'R','Rip');sRing(ctx,px,py,t>.3?24:15,'rgba(244,114,182,.35)',true)}
+    else{sUnit(ctx,mx,my,'R','Rip');if(since<.1)sRing(ctx,mx,my,12+since*110,'rgba(244,114,182,.5)')}
+    if(rip){ctx.fillStyle='rgba(148,163,184,.3)';ctx.beginPath();ctx.arc(mx,my,11,0,7);ctx.fill()}}
+  // ghosts
+  if(rip){const walk=sm(Math.min(1,since/.4))*.3,stun=since>.4,fade=since>.7?Math.max(0,1-(since-.7)/.28):1;
+    for(let i=0;i<N;i++){const [mx,my]=slots[i];const gx=lp(mx,cx,walk),gy=lp(my,cy,walk);ctx.save();ctx.globalAlpha*=Math.max(0,fade-i*.01);ctx.fillStyle='rgba(196,181,253,.9)';ctx.beginPath();ctx.arc(gx,gy,7,0,7);ctx.fill();if(stun)sRing(ctx,gx,gy,12,'#7dd3fc',true);ctx.restore()}
+    sTxt(ctx,since>.7?'ghosts dead':stun?'stunned, being cleaved':'ghosts walk toward Kathris','#7dd3fc',200,342,small)}
+  else sTxt(ctx,'5s Soul Rip: run to your marker','#f9a8d4',200,342,small);
+  // rest of the raid on the east side, with the off-tank helping
+  sUnit(ctx,cx+60,cy-24,'T','T1');sUnit(ctx,cx+60,cy+24,'T','T2');
+  [[392,170,'M'],[392,240,'M'],[430,205,'R'],[420,280,'R'],[400,130,'H'],[400,300,'H']].forEach(([x,y,r])=>sUnit(ctx,x,y,r,r));
+  sTxt(ctx,N+' players get Soul Rip at '+pct,'#f9a8d4',cx+135,cy+138,'bold 12px Atkinson Hyperlegible, sans-serif');
+  sBanner(ctx,S===3?'10%: 10 ghosts. Stun and cleave them, or ignore them and burn Kathris':'Soul Rip targets run to their markers and stand just apart so the ghosts clump','#f9a8d4');
 }
 function drawAnara(ctx,t){
   const S=state.step,cx=320,cy=205,BX=cx+66,BY=cy-42;drawCircularArena(ctx,cx,cy,152);
@@ -4040,7 +4070,7 @@ const HUD={
  'sylvestris-dusksong':(ctx,t,S)=>hudBar(ctx,['Phase 1: Sylvestris','Phase 2: Stormwraith (Sylvestris immune)','Phase 3: both bosses'][S],[1-t*.2,.8-t*.2,.6-t*.6][S],[[.8,'80%'],[.6,'60%']],'#22c55e',24,300),
  'old-gloomlurker':(ctx,t,S)=>hudChips(ctx,['Horror at 30s','then about every 45s','Horror heals him near the boss'],S),
  'gharalis-abyssal':(ctx,t,S)=>{if(S===2)hudBar(ctx,'Kathris: get her to 40% in 30 seconds',1-t*.6,[[.4,'40%']],'#a78bfa',24,260);else hudChips(ctx,['Vicious Bite swap','Reeking Miasma: water','Rotting Spit pools'],S===0?[0,2]:[1])},
- 'kathris-haunted':(ctx,t,S)=>hudBar(ctx,S===0?'Main phase (100% to 30%)':'Intermission: ghosts spawn from Soul Rip',S===0?1-t*.7:.3-S*.01,[[.3,'30%'],[.2,'20%'],[.1,'10%']],'#a855f7',24,260),
+ 'kathris-haunted':(ctx,t,S)=>hudBar(ctx,S===0?'Main phase (100% to 30%)':'Intermission at '+['','30%','20%','10%'][S]+': '+[0,5,8,10][S]+' ghosts',S===0?1-t*.7:[0,.3,.2,.1][S],[[.3,'30%'],[.2,'20%'],[.1,'10%']],'#a855f7',24,260),
  'anara-chillwind':(ctx,t,S)=>hudChips(ctx,['Phase 1: Arcane','About 50%: Lunar Cascade','Phase 2: Shadow','About 2:30: Singularity'],S===0?[0]:S===1?[1]:[2,3]),
  'tracker-stillwind':(ctx,t,S)=>hudChips(ctx,['Phase 1: Fiery Armaments','Phase 2: Frosted Armaments','Howling Wind: use the trap'],S),
  'council-of-thorns':(ctx,t,S)=>hudBar(ctx,'Four bosses, one shared health pool',.85-S*.2-t*.1,[],'#22c55e',24,260),
@@ -4078,7 +4108,7 @@ const CALL={
  'old-gloomlurker:1':['Beseech the Mists: a Horror within 50 yds of the boss','Writhing Agony: raid damage while it lives'],
  'gharalis-abyssal:1':['Boiling Scream: raid-wide, ticks every 2s for 30s'],
  'gharalis-abyssal:2':['Unstable Possession: if she re-enters, +5% dealt and +20% taken'],
- 'kathris-haunted:0':['Haunt: short cast, then raid-wide pulses'],
+ 'kathris-haunted:0':['Haunt: short cast, then raid-wide pulses'],'kathris-haunted:1':['Soul Tether: she teleports to the center'],'kathris-haunted:2':['Soul Vigor: +10% Shadow damage after the first 5 ghosts'],'kathris-haunted:3':['Soul Vigor: +26% Shadow damage after 13 ghosts'],
  'elder-minderel:0':['Strength of the Moon: Huntresses +15% damage when near each other'],
  'elder-minderel:1':['Lunar Rage: 2,600 at once, then 2,000/s for 15s','Lucent Beam: hits anyone standing in the beam'],
  'elder-minderel:4':['Faerie Fire: \u22124,125 armor, tanks swap','Moonfire: can\u2019t be dispelled, use HoTs','Prismatic Affliction: dispel it','Cyclone: stuns and cuts healing taken by 75%'],
