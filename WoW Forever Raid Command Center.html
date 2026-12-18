@@ -3576,7 +3576,7 @@ function drawRavusDarlissa(ctx,t){
   const S=state.step;drawCircularArena(ctx,320,205,156);
   const ax=205,bx=435,y=125;
   drawBossCircle(ctx,ax,y,22,'#9d174d','#fbcfe8','RAVUS');drawBossCircle(ctx,bx,y,22,'#be123c','#fecdd3','DARL.');
-  sUnit(ctx,ax,y+34,'T','T1');sUnit(ctx,bx,y+34,'T','T2');
+  sUnit(ctx,ax,y+34,'T','T1');sUnit(ctx,bx,y+34,'T','T2');sUnit(ctx,ax-6,y+112,'H','H');sUnit(ctx,bx+6,y+112,'H','H');
   ctx.strokeStyle='rgba(251,207,232,.5)';ctx.setLineDash([5,5]);ctx.beginPath();ctx.moveTo(ax+26,y-30);ctx.lineTo(bx-26,y-30);ctx.stroke();ctx.setLineDash([]);
   sTxt(ctx,'30+ yds apart, pulled to the back of the room','#fbcfe8',320,y-38);
   const RA=[[ax-20,y+78,'M','M1'],[ax+40,y+74,'R','R1']],RB=[[bx-40,y+74,'R','R2'],[bx+20,y+78,'M','M2']];
@@ -3599,7 +3599,7 @@ function drawDellynar(ctx,t){
   const nowS=performance.now()/1000;
   if(S===0){
     drawBossCircle(ctx,cx,130,22,'#4338ca','#c7d2fe','DEL.');
-    sUnit(ctx,cx,222,'T','Tank');
+    sUnit(ctx,cx,222,'T','Tank');sUnit(ctx,cx-44,246,'H','H');sUnit(ctx,cx+44,246,'H','H');
     const gA=[[270,168],[300,178],[340,178],[370,168]],gB=[[255,192],[292,202],[348,202],[385,192]];
     const first=t<.5;
     gA.forEach(([x,y],i)=>sUnit(ctx,x,y,i%2?'R':'M','A'));gB.forEach(([x,y],i)=>sUnit(ctx,x,y,i%2?'R':'M','B'));
@@ -3611,7 +3611,7 @@ function drawDellynar(ctx,t){
     drawBossCircle(ctx,cx,130,22,'#4338ca','#c7d2fe','DEL.');
     const im=[[200,190],[440,190]];im.forEach(([x,y])=>{ctx.globalAlpha*=.7;drawBossCircle(ctx,x,y,14,'#6366f1','#c7d2fe','');ctx.globalAlpha=1;sRing(ctx,x,y,48,'rgba(199,210,254,.5)',true)});
     sUnit(ctx,cx,200,'T','Tank');sUnit(ctx,cx-20,248,'M','M');sUnit(ctx,cx+20,248,'R','R');sUnit(ctx,cx,282,'H','H');
-    sUnit(ctx,330,330,'R','Rune');sRing(ctx,330,330,30,'#f472b6',false,'rgba(244,114,182,.18)');sTxt(ctx,'carrier stands alone','#f9a8d4',330,372);
+    [[240,300],[420,290]].forEach(([x,y])=>sRing(ctx,x,y,18,'#22d3ee',false,'rgba(34,211,238,.25)'));sTxt(ctx,'Overflowing Mana: step out','#67e8f9',420,322,'10px Atkinson Hyperlegible, sans-serif');sUnit(ctx,330,330,'R','Rune');sRing(ctx,330,330,30,'#f472b6',false,'rgba(244,114,182,.18)');sTxt(ctx,'carrier stands alone','#f9a8d4',330,372);
     sBanner(ctx,'Stay 8 yds from every Arcane Image. Runic Tempest carrier: 5 yds from everyone','#c7d2fe');return}
   drawBossCircle(ctx,cx,t<.45?130:300,22,'#4338ca','#c7d2fe','DEL.');
   const k=sm(Math.max(0,(t-.5)/.5));
@@ -3635,7 +3635,7 @@ function drawSonya(ctx,t){
   drawBossCircle(ctx,cx+62,cy,16,'#9f1239','#fecdd3','AVATAR');sUnit(ctx,cx+62,cy-30,'T','T2');
   [[cx+30,cy+40,'M'],[cx+62,cy+44,'M'],[cx+94,cy+40,'M']].forEach(([x,y,r])=>sUnit(ctx,x,y,r,'M'));
   [[250,260,'R','R1'],[390,260,'R','R2'],[320,290,'H','H']].forEach(([x,y,r,l])=>sUnit(ctx,x,y,r,l));
-  sRing(ctx,cx+62,cy+10,60,'rgba(244,63,94,.35)',true);
+  sRing(ctx,cx+62,cy+10,60,'rgba(244,63,94,.35)',true);for(let i=0;i<3;i++){const q=(nowSec()*.5+i*.33)%1;ctx.fillStyle='#c084fc';ctx.beginPath();ctx.arc(lp(cx+62,cx+62+(i-1)*34,q),lp(cy,cy+36,q),4,0,7);ctx.fill()}sTxt(ctx,'Shadow Spheres: take them together','#d8b4fe',cx+80,cy+112,'11px Atkinson Hyperlegible, sans-serif');
   sBanner(ctx,'At about 20%: T2 pulls the Avatar next to Sonya, melee stack on it and kill it within a minute','#fecdd3');
 }
 function drawUmbrinoth(ctx,t){
@@ -3649,7 +3649,7 @@ function drawUmbrinoth(ctx,t){
     const grpA=t<.5;
     [[290,200,'M'],[320,214,'M'],[350,200,'M'],[300,228,'M']].forEach(([x,y,r])=>{ctx.globalAlpha*=grpA?1:.45;sUnit(ctx,x,y,r,'A');ctx.globalAlpha=1});
     [[285,160,'R'],[355,160,'R'],[320,176,'R'],[250,200,'R']].forEach(([x,y,r])=>{ctx.globalAlpha*=grpA?.45:1;sUnit(ctx,x,y,r,'B');ctx.globalAlpha=1});
-    sTxt(ctx,'melee group / ranged group take Infernal Slash in turns','#fdba74',320,262);
+    sUnit(ctx,400,232,'H','H');sUnit(ctx,240,236,'H','H');sTxt(ctx,'melee group / ranged group take Infernal Slash in turns','#fdba74',320,262);
     sBanner(ctx,'Infernal Slash: stack in front on the marker after each Rain of Chaos. Never take it alone','#fdba74');return}
   if(S===1){
     sUnit(ctx,260,200,'M','M');sUnit(ctx,380,200,'R','R');sUnit(ctx,320,250,'H','H');
@@ -3734,11 +3734,11 @@ function drawGloomlurker(ctx,t){
   for(let i=0;i<8;i++){const a=i*Math.PI/4;sTxt(ctx,String(i+1),'#fbbf24',cx+Math.cos(a)*134,cy+Math.sin(a)*134+4)}
   sRing(ctx,cx,cy,23*6,'rgba(148,163,184,.35)',true);sTxt(ctx,'you can\u2019t see past 23 yds','#94a3b8',cx,cy-148,'11px Atkinson Hyperlegible, sans-serif');
   const hx=cx+Math.cos(1.2)*118,hy=cy+Math.sin(1.2)*118;
-  const R=[[cx-80,cy-80],[cx+95,cy-60],[cx-110,cy+50]];
-  if(S===0){R.forEach(([x,y])=>sUnit(ctx,x,y,'R','R'));sBanner(ctx,'Tank in the middle, markers around the edge so the raid can call where the Horror is','#cbd5e1');return}
-  if(S===1){const k=Math.min(1,t*1.6);R.forEach(([x,y])=>sUnit(ctx,lp(x,hx,k*.7),lp(y,hy,k*.7),'R','R'));ctx.globalAlpha*=k;drawBossCircle(ctx,hx,hy,14,'#7c3aed','#ddd6fe','HORROR');ctx.globalAlpha=1;
+  const R=[[cx-80,cy-80],[cx+95,cy-60],[cx-110,cy+50]],MM=[[cx-26,cy-44],[cx+26,cy-44]];
+  if(S===0){R.forEach(([x,y])=>sUnit(ctx,x,y,'R','R'));MM.forEach(([x,y])=>sUnit(ctx,x,y,'M','M'));sBanner(ctx,'Tank in the middle, markers around the edge so the raid can call where the Horror is','#cbd5e1');return}
+  if(S===1){const k=Math.min(1,t*1.6);R.forEach(([x,y])=>sUnit(ctx,lp(x,hx,k*.7),lp(y,hy,k*.7),'R','R'));MM.forEach(([x,y])=>sUnit(ctx,lp(x,hx,k*.55),lp(y,hy,k*.55),'M','M'));ctx.globalAlpha*=k;drawBossCircle(ctx,hx,hy,14,'#7c3aed','#ddd6fe','HORROR');ctx.globalAlpha=1;
     sTxt(ctx,'2 healers go with DPS, 2 stay with tanks','#6ee7b7',cx,356);sBanner(ctx,'Ranged find the Mist-Forgotten Horror. Everyone focuses it','#ddd6fe');return}
-  R.forEach(([x,y])=>sUnit(ctx,lp(x,hx,.7),lp(y,hy,.7),'R','R'));drawBossCircle(ctx,hx,hy,14,'#7c3aed','#ddd6fe','HORROR');
+  R.forEach(([x,y])=>sUnit(ctx,lp(x,hx,.7),lp(y,hy,.7),'R','R'));MM.forEach(([x,y])=>sUnit(ctx,lp(x,hx,.55),lp(y,hy,.55),'M','M'));drawBossCircle(ctx,hx,hy,14,'#7c3aed','#ddd6fe','HORROR');
   drawArrow(ctx,cx,cy,cx-48,cy-28,'#fbbf24',true);sBanner(ctx,'Renewing Fog heals the Horror near the boss, so the tank moves the boss away','#fbbf24');
 }
 function drawGharalis(ctx,t){
@@ -3752,7 +3752,7 @@ function drawGharalis(ctx,t){
   if(S===1){const k=sm(t);[[330,130],[400,230],[270,280]].forEach(([x,y],i)=>{const px=lp(x,430,k),py=lp(y,y,k);sUnit(ctx,px,py,'R','Mia');sRing(ctx,px,py,14,'#a3e635')});
     sBanner(ctx,'Reeking Miasma: the marked players run into the water to remove it','#7dd3fc');return}
   drawBossCircle(ctx,300,cy+20,18,'#312e81','#c7d2fe','KATH.');sTxt(ctx,'Gharalis\u2019s corpse','#9ca3af',300,cy+64);
-  sUnit(ctx,300,cy-20,'T','T1');[[260,170],[340,170],[280,260],[330,260]].forEach(([x,y])=>sUnit(ctx,x,y,'R','R'));
+  sUnit(ctx,300,cy-20,'T','T1');[[260,170],[340,170],[280,260],[330,260]].forEach(([x,y])=>sUnit(ctx,x,y,'R','R'));[[262,222],[338,222]].forEach(([x,y])=>sUnit(ctx,x,y,'M','M'));[[240,300],[360,300]].forEach(([x,y])=>sUnit(ctx,x,y,'H','H'));
   ctx.fillStyle='#fbbf24';ctx.fillRect(220,80,200*(1-t*.6),6);sTxt(ctx,'30 seconds to bring her to 40%','#fbbf24',320,72);
   sBanner(ctx,'Keep Kathris close to Gharalis\u2019s corpse and get her to 40%','#c7d2fe');
 }
@@ -3764,11 +3764,11 @@ function drawKathris(ctx,t){
   drawBossCircle(ctx,cx,cy,24,'#4c1d95','#ddd6fe','KATH.');sRing(ctx,cx,cy,44,'rgba(167,139,250,.5)',true);sTxt(ctx,'Soul Tether: don\u2019t stand on him','#ddd6fe',cx,cy-34);
   const tg=[[200,130],[185,205],[200,280]];
   if(S===1){tg.forEach(([x,y],i)=>{const k=sm(Math.min(1,t*1.5)),px=lp(250+i*10,x,k),py=lp(150+i*40,y,k);sUnit(ctx,px,py,'R','Rip');sRing(ctx,px,py,24,'rgba(244,114,182,.3)',true)});
-    sTxt(ctx,'Soul Rip targets run far away and loosely stack','#f9a8d4',200,352);sBanner(ctx,'At 30%, 20%, 10%: Soul Rip targets run away from the center','#f9a8d4');return}
+    [[400,205,'T','T1'],[412,168,'M','M'],[412,242,'M','M'],[430,140,'H','H'],[430,270,'H','H'],[445,205,'R','R']].forEach(([x,y,r,l])=>sUnit(ctx,x,y,r,l));sTxt(ctx,'Soul Rip targets run far away and loosely stack','#f9a8d4',200,352);sBanner(ctx,'At 30%, 20%, 10%: Soul Rip targets run away from the center','#f9a8d4');return}
   const G=[[200,130],[185,205],[200,280]],mv=sm(Math.min(1,t/.45))*.2,stun=t>.45,fade=t>.85?1-(t-.85)/.15:1;
   G.forEach(([x,y])=>{const gx=lp(x,cx,mv),gy=lp(y,cy,mv);ctx.save();ctx.globalAlpha*=fade;ctx.fillStyle='rgba(196,181,253,.85)';ctx.beginPath();ctx.arc(gx,gy,8,0,7);ctx.fill();if(stun)sRing(ctx,gx,gy,14,'#7dd3fc',true);ctx.restore()});
   if(stun)sTxt(ctx,t>.85?'ghosts dead':'ghosts stunned, being killed','#7dd3fc',200,335);
-  sUnit(ctx,252,205,'T','T2');sUnit(ctx,252,229,'M','M');sUnit(ctx,250,253,'R','R');
+  sUnit(ctx,252,205,'T','T2');sUnit(ctx,252,229,'M','M');sUnit(ctx,250,253,'R','R');sUnit(ctx,292,284,'H','H');
   sBanner(ctx,'Ghosts are placed far from Kathris in a loose stack: stun, cleave and kill them before they reach him','#ddd6fe');
 }
 function drawAnara(ctx,t){
@@ -3835,13 +3835,14 @@ function drawMinderel(ctx,t){
     elder(320,100,!brk);if(brk){const k=(t-.8)/.2;sRing(ctx,320,100,32+k*60,`rgba(250,204,21,${.8-.6*k})`);}
     huntress(AX,HY,AEL,'Aelandra',0,true);huntress(SX,HY,SYL,'Sylandris',0,true);
     sUnit(ctx,AX,HY+52,'T','T1');sUnit(ctx,SX,HY+52,'T','T2');
+    [[250,215,'M'],[390,215,'M'],[220,262,'R'],[420,262,'R']].forEach(([x,y,r])=>sUnit(ctx,x,y,r,r));
     [[290,230,'H'],[350,230,'H'],[320,270,'H']].forEach(([x,y,r])=>sUnit(ctx,x,y,r,r));sTxt(ctx,'healers split between tanks and Ala\u2019ro','#6ee7b7',320,300,'11px Atkinson Hyperlegible, sans-serif');
     sBanner(ctx,brk?'Ala\u2019ro is at 100%: the shield on Elder Minderel shatters and Phase 2 starts':'Healers raise Ala\u2019ro to 100%. Mobalytics: wait until both Huntresses are dead','#fde68a');return}
   // phase 2
   const swap=t>.5,froze=t>.82;
   elder(320,150,false);
   if(froze){ctx.fillStyle='rgba(125,211,252,.28)';ctx.beginPath();ctx.arc(320,150,36,0,7);ctx.fill()}
-  sUnit(ctx,swap?250:320,swap?150:185,'T','T1');sUnit(ctx,swap?320:250,swap?185:150,'T','T2');
+  sUnit(ctx,swap?250:320,swap?150:185,'T','T1');sUnit(ctx,swap?320:250,swap?185:150,'T','T2');[[285,112],[355,112]].forEach(([x,y])=>sUnit(ctx,x,y,'M','M'));
   drawBossCircle(ctx,170,190,8,'#78716c','#d6d3d1','');drawBossCircle(ctx,190,205,8,'#4d7c0f','#d9f99d','');sUnit(ctx,150,205,'T','T3');sTxt(ctx,'T3 holds the adds (third tank, early progression)','#d6d3d1',180,232,'11px Atkinson Hyperlegible, sans-serif');
   const P=[[130,290,'#22c55e'],[230,310,'#eab308'],[330,300,'#a855f7'],[430,310,'#22c55e'],[510,290,'#eab308']];
   P.forEach(([x,y,c],i)=>{sUnit(ctx,x,y,i%2?'H':'R',i%2?'H':'R');sRing(ctx,x,y,15+3*pulse(250+i*60),c)});sTxt(ctx,'Bloom, Wither, Enfeeble: dispel them','#d9f99d',320,345,'11px Atkinson Hyperlegible, sans-serif');
@@ -3894,7 +3895,7 @@ function drawWildKing(ctx,t){
   const S=state.step,cx=320,cy=205;drawCircularArena(ctx,cx,cy,152);
   const forms=['SPIDER','LIZARD','RAVEN','WILD'],cols=['#4d7c0f','#b45309','#4338ca','#15803d'];
   if(S===0||S===2){drawBossCircle(ctx,cx,cy,24,cols[S],'#fff',forms[S]);sUnit(ctx,cx,cy-36,'T','T1');
-    [[280,230],[360,230],[300,255],[340,255],[320,215],[250,215]].forEach(([x,y],i)=>sUnit(ctx,x-(320-x)*0,y,i%2?'R':'M',i%2?'R':'M'));
+    [[280,230],[360,230],[300,255],[340,255],[320,215],[250,215]].forEach(([x,y],i)=>sUnit(ctx,x-(320-x)*0,y,i%2?'R':'M',i%2?'R':'M'));sUnit(ctx,290,278,'H','H');sUnit(ctx,332,284,'H','H');
     if(S===0){[[240,190],[400,190],[250,290],[390,290],[320,315]].forEach(([x,y])=>sRing(ctx,x,y,12,'#a3e635',false,'rgba(163,230,53,.25)'));sBanner(ctx,'Spider: stack on the boss for poison dispels. Kill the 5 cocoons','#d9f99d')}
     else{sRing(ctx,cx,cy-30,10+t*20,'rgba(165,180,252,.5)');sUnit(ctx,370,300,'R','Tot');sBanner(ctx,'Raven: stack, drop Tremor Totem about 15s in before the fear. Swap on Dire Laceration','#c7d2fe')}return}
   if(S===1){const c=t<.3?0:t<.55?sm((t-.3)/.25):t<.8?1-sm((t-.55)/.25):0,lx=lp(cx,380,.55*c),ly=lp(cy-20,290,.55*c);
